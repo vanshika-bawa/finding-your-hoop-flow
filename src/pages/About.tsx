@@ -17,7 +17,14 @@ export default function About() {
                 <AnimatedHoop size="lg" />
               </div>
               <h1 className="font-display font-bold text-4xl md:text-6xl text-foreground mb-6">
-                About <span className="bg-flow-gradient bg-clip-text text-transparent">My Journey</span>
+                About <span 
+                  style={{
+                    background: 'linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 50%, #ffe66d 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                  }}
+                >My Journey</span>
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
                 From self-taught beginner to empowering movement teacher

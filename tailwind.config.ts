@@ -2,8 +2,12 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
-  prefix: "",
+  content: [
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
+  ],
   theme: {
     container: {
       center: true,
@@ -15,139 +19,65 @@ export default {
     extend: {
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Poppins", "Inter", "sans-serif"],
+        display: ["Space Grotesk", "Inter", "sans-serif"],
+        mono: ["JetBrains Mono", "Fira Code", "monospace"],
+        heading: ["Outfit", "Inter", "sans-serif"],
       },
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
+        background: "#0f0f0f", // pure black base
+        foreground: "#ffffff", // crisp white text
         primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+          DEFAULT: "#ff6b6b", // Berlin red/coral
+          foreground: "#000000",
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
+          DEFAULT: "#4ecdc4", // Berlin teal
+          foreground: "#000000",
         },
         accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
+          DEFAULT: "#ffe66d", // Berlin yellow
+          foreground: "#000000",
         },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
+        muted: {
+          DEFAULT: "#2a2a2a", // dark gray
+          foreground: "#a0a0a0",
         },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
-        },
-        coral: {
-          light: "hsl(var(--coral-light))",
-          DEFAULT: "hsl(var(--coral-medium))",
-          dark: "hsl(var(--coral-dark))",
-        },
-        pink: {
-          light: "hsl(var(--pink-light))",
-          DEFAULT: "hsl(var(--pink-medium))",
-        },
-        orange: {
-          light: "hsl(var(--orange-light))",
-          DEFAULT: "hsl(var(--orange-medium))",
+        // Berlin-specific colors
+        berlin: {
+          red: "#ff6b6b",
+          teal: "#4ecdc4", 
+          yellow: "#ffe66d",
+          purple: "#a8e6cf",
+          orange: "#ff8a80",
         },
       },
       backgroundImage: {
-        'flow-gradient': 'var(--flow-gradient)',
-        'hero-gradient': 'var(--hero-gradient)',
-      },
+        "hero-gradient":
+          "linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 50%, #ffe66d 100%)",
+       },
       boxShadow: {
-        'circle': 'var(--circle-shadow)',
-        'glow': 'var(--glow-shadow)',
+        neonRed: "0 0 25px rgba(255,107,107,0.8)",
+        neonTeal: "0 0 25px rgba(78,205,196,0.8)",
+        neonYellow: "0 0 25px rgba(255,230,109,0.8)",
+        berlinGlow: "0 0 30px rgba(255,107,107,0.6), 0 0 60px rgba(78,205,196,0.4)",
+        soft: "0 8px 30px rgba(0,0,0,0.25)",
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-        full: "9999px",
+        squircle: "30% / 30%",
       },
       keyframes: {
-        "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+        float: {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-10px)" },
         },
-        "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
-        },
-        "spin-slow": {
-          from: {
-            transform: "rotate(0deg)",
-          },
-          to: {
-            transform: "rotate(360deg)",
-          },
-        },
-        "float": {
-          "0%, 100%": {
-            transform: "translateY(0px)",
-          },
-          "50%": {
-            transform: "translateY(-20px)",
-          },
-        },
-        "bounce-gentle": {
-          "0%, 100%": {
-            transform: "translateY(0%)",
-            animationTimingFunction: "cubic-bezier(0.8, 0, 1, 1)",
-          },
-          "50%": {
-            transform: "translateY(-5%)",
-            animationTimingFunction: "cubic-bezier(0, 0, 0.2, 1)",
-          },
-        },
-        "pulse-glow": {
-          "0%, 100%": {
-            opacity: "1",
-          },
-          "50%": {
-            opacity: "0.7",
-          },
+        pulseNeon: {
+          "0%, 100%": { opacity: "1", filter: "brightness(1)" },
+          "50%": { opacity: "0.9", filter: "brightness(1.3)" },
         },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-        "spin-slow": "spin-slow 8s linear infinite",
-        "float": "float 3s ease-in-out infinite",
-        "bounce-gentle": "bounce-gentle 2s infinite",
-        "pulse-glow": "pulse-glow 2s ease-in-out infinite",
+        float: "float 4s ease-in-out infinite",
+        "pulse-neon": "pulseNeon 2.5s ease-in-out infinite",
       },
     },
   },
