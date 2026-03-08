@@ -57,7 +57,16 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
         stroke="url(#hoopGradient)"
         strokeWidth="4.5"
         fill="none"
-      />
+      >
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          from="0 52 20"
+          to="360 52 20"
+          dur="4s"
+          repeatCount="indefinite"
+        />
+      </circle>
       <ellipse
         cx="45"
         cy="13"
@@ -65,7 +74,16 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
         ry="1.5"
         fill="white"
         opacity="0.3"
-      />
+      >
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          from="0 52 20"
+          to="360 52 20"
+          dur="4s"
+          repeatCount="indefinite"
+        />
+      </ellipse>
 
       {/* W */}
       <text
