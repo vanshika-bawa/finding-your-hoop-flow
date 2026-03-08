@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Navigation } from "@/components/ui/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Heart, Users, Sparkles, Calendar, Star, Quote, Mail, MapPin, Instagram, Send, Clock, Globe } from "lucide-react";
+import FlowLogo from "@/components/FlowLogo";
 import flowLogo from "@/assets/flow-logo.png";
 import vanshikaPortrait from "@/assets/vanshika-portrait.png";
 import yogaPose from "@/assets/yoga-pose.png";
@@ -132,8 +133,8 @@ const Index = () => {
         </div>
 
         <div className="container relative z-10 mx-auto px-6 text-center">
-          <h1 className="font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-[0.9] tracking-tight">
-            Find Your <span className="text-primary">Flow</span>
+          <h1 className="font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-[0.9] tracking-tight flex flex-wrap items-center justify-center gap-x-4">
+            Find Your <FlowLogo height={72} className="inline-block md:hidden" /><FlowLogo height={96} className="hidden md:inline-block lg:hidden" /><FlowLogo height={120} className="hidden lg:inline-block" />
           </h1>
           <p className="mb-8 max-w-xl mx-auto text-lg md:text-xl leading-relaxed text-white/70 font-sans">
             Transform your relationship with movement — one spin at a time.
