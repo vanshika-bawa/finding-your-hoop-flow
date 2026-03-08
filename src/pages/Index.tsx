@@ -242,6 +242,21 @@ const Index = () => {
         </div>
       </section>
 
+      {/* ═══════ YOGA POSE IMAGE ═══════ */}
+      <section className="py-16 md:py-24">
+        <div className="container mx-auto px-6">
+          <RevealSection>
+            <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-soft">
+              <img
+                src={yogaPose}
+                alt="Yoga and movement practice"
+                className="w-full h-auto object-cover"
+              />
+            </div>
+          </RevealSection>
+        </div>
+      </section>
+
       {/* ═══════ INSTAGRAM REELS ═══════ */}
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-6">
