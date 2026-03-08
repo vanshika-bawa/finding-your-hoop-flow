@@ -3,6 +3,7 @@ import { Navigation } from "@/components/ui/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Heart, Users, Sparkles, Calendar, Star, Quote, Mail, MapPin, Instagram, Send, Clock, Globe } from "lucide-react";
 import flowLogo from "@/assets/flow-logo.png";
+import vanshikaPortrait from "@/assets/vanshika-portrait.png";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -196,14 +197,27 @@ const Index = () => {
       <section className="py-20 md:py-28 bg-card">
         <div className="container mx-auto px-6">
           <RevealSection>
-            <div className="max-w-3xl mx-auto text-center">
-              <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-8 tracking-tight">
-                My <span className="text-primary">Story</span>
-              </h2>
-              <div className="space-y-5 text-lg text-muted-foreground leading-relaxed">
-                <p>I discovered hula hooping in 2016, completely by accident. Like many people, I was intimidated by the hoop at first — it seemed impossible, graceful, and definitely not for me.</p>
-                <p>But something magical happened when I started moving with it. The hoop became my teacher, showing me how to be present, playful, and connected to my body.</p>
-                <p>As a self-taught dancer, I learned there's no "right" way to move. Every body is different, every flow is unique, and that's what makes it beautiful.</p>
+            <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-16">
+              {/* Portrait */}
+              <div className="shrink-0">
+                <div className="w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-primary/30 shadow-lg">
+                  <img
+                    src={vanshikaPortrait}
+                    alt="Vanshika — hula hoop flow teacher"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              {/* Text */}
+              <div className="text-center md:text-left">
+                <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-8 tracking-tight">
+                  My <span className="text-primary">Story</span>
+                </h2>
+                <div className="space-y-5 text-lg text-muted-foreground leading-relaxed">
+                  <p>I discovered hula hooping in 2016, completely by accident. Like many people, I was intimidated by the hoop at first — it seemed impossible, graceful, and definitely not for me.</p>
+                  <p>But something magical happened when I started moving with it. The hoop became my teacher, showing me how to be present, playful, and connected to my body.</p>
+                  <p>As a self-taught dancer, I learned there's no "right" way to move. Every body is different, every flow is unique, and that's what makes it beautiful.</p>
+                </div>
               </div>
             </div>
           </RevealSection>
