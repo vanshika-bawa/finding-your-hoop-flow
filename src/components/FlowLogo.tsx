@@ -1,12 +1,12 @@
 const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?: number }) => {
   const scale = height / 40;
-  const width = 130 * scale;
+  const width = 120 * scale;
 
   return (
     <svg
       width={width}
       height={height}
-      viewBox="0 0 130 40"
+      viewBox="0 0 120 40"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
@@ -25,31 +25,33 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
 
       {/* F */}
       <text
-        x="2"
+        x="5"
         y="31"
         fontFamily="'Space Grotesk', sans-serif"
         fontSize="32"
         fontWeight="300"
         fill="url(#textGradient)"
+        textAnchor="middle"
       >
         F
       </text>
 
       {/* L */}
       <text
-        x="24"
+        x="27"
         y="31"
         fontFamily="'Space Grotesk', sans-serif"
         fontSize="32"
         fontWeight="300"
         fill="url(#textGradient)"
+        textAnchor="middle"
       >
         L
       </text>
 
       {/* O - bold hula hoop ring */}
       <circle
-        cx="58"
+        cx="52"
         cy="20"
         r="13"
         stroke="url(#hoopGradient)"
@@ -57,7 +59,7 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
         fill="none"
       />
       <ellipse
-        cx="51"
+        cx="45"
         cy="13"
         rx="4"
         ry="1.5"
@@ -67,12 +69,13 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
 
       {/* W */}
       <text
-        x="78"
+        x="82"
         y="31"
         fontFamily="'Space Grotesk', sans-serif"
         fontSize="32"
         fontWeight="300"
         fill="url(#textGradient)"
+        textAnchor="middle"
       >
         W
       </text>
