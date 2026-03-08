@@ -24,7 +24,7 @@ export const Navigation = () => {
         <div className="flex items-center justify-between">
           <Link to="/" className="hover:scale-105 transition-transform duration-300">
             <div className="logo-glossy-container">
-              <img src={flowLogo} alt="FLOW" className="h-6 md:h-7 w-auto relative z-10" />
+              <FlowLogo height={28} className="text-foreground" />
             </div>
           </Link>
 
