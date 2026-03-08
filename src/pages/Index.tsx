@@ -491,7 +491,7 @@ const Index = () => {
       {/* ═══════ FOOTER ═══════ */}
       <footer className="py-12 border-t border-border">
         <div className="container mx-auto px-6 text-center">
-          <p className="font-heading font-bold text-lg text-foreground mb-2">Find Your Flow</p>
+          <img src={flowLogo} alt="FLOW" className="h-8 mx-auto mb-2" />
           <p className="text-sm text-muted-foreground mb-4">Hula hoop flow dance · Berlin & Delhi · Since 2016</p>
           <div className="flex justify-center gap-6 mb-6">
             <a href="https://www.instagram.com/vanshikabawa" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
