@@ -43,7 +43,9 @@ export const Navigation = () => {
                 {item.name}
               </Link>
             ))}
-            <Button variant="flow" size="sm">Book Workshop</Button>
+            <a href="https://calendly.com/vanshikabawa9/30min" target="_blank" rel="noopener noreferrer">
+              <Button variant="flow" size="sm">Book Workshop</Button>
+            </a>
           </div>
 
           <button
@@ -71,7 +73,9 @@ export const Navigation = () => {
                   {item.name}
                 </Link>
               ))}
-              <Button variant="flow" size="sm" className="self-start">Book Workshop</Button>
+              <a href="https://calendly.com/vanshikabawa9/30min" target="_blank" rel="noopener noreferrer">
+                <Button variant="flow" size="sm" className="self-start">Book Workshop</Button>
+              </a>
             </div>
           </div>
         )}
