@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar } from "lucide-react";
+import flowLogo from "@/assets/flow-logo.png";
 
 export const HeroSection = () => {
   return (
