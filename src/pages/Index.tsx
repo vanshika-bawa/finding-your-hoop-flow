@@ -132,8 +132,8 @@ const Index = () => {
         </div>
 
         <div className="container relative z-10 mx-auto px-6 text-center">
-          <h1 className="font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-[0.9] tracking-tight">
-            Find Your <span className="text-primary">Flow</span>
+          <h1 className="font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-[0.9] tracking-tight flex items-center justify-center gap-3 md:gap-4">
+            Find Your <img src={flowLogo} alt="Flow" className="h-12 md:h-20 lg:h-24 inline-block" />
           </h1>
           <p className="mb-8 max-w-xl mx-auto text-lg md:text-xl leading-relaxed text-white/70 font-sans">
             Transform your relationship with movement — one spin at a time.
