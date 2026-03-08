@@ -288,7 +288,36 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══════ WORKSHOPS ═══════ */}
+      {/* ═══════ BOOK A SESSION (Calendly) ═══════ */}
+      <section className="py-20 md:py-28 bg-card">
+        <div className="container mx-auto px-6">
+          <RevealSection>
+            <div className="text-center mb-12">
+              <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-6 tracking-tight">
+                Book a <span className="text-primary">Session</span>
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Pick a time that works for you — workshops, private sessions, or a free intro call.
+              </p>
+            </div>
+          </RevealSection>
+
+          <RevealSection>
+            <div className="max-w-3xl mx-auto rounded-2xl overflow-hidden border border-border bg-background shadow-glow">
+              <iframe
+                src="https://calendly.com/findyourflow"
+                width="100%"
+                height="660"
+                frameBorder="0"
+                title="Book a session with Find Your Flow"
+                className="w-full min-h-[580px] md:min-h-[660px]"
+              />
+            </div>
+            <p className="text-center text-xs text-muted-foreground/50 mt-4">
+              Powered by Calendly · You'll receive a confirmation email after booking
+            </p>
+          </RevealSection>
+        </div>
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-6 text-center">
           <RevealSection>
