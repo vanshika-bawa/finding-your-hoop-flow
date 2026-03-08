@@ -306,7 +306,7 @@ const Index = () => {
           <RevealSection>
             <div className="max-w-3xl mx-auto rounded-2xl overflow-hidden border border-border bg-background shadow-glow">
               <iframe
-                src="https://calendly.com/findyourflow"
+                src="https://calendly.com/vanshikabawa9/30min"
                 width="100%"
                 height="660"
                 frameBorder="0"
