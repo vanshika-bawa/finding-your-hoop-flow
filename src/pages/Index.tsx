@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Navigation } from "@/components/ui/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Heart, Users, Sparkles, Calendar, Star, Quote, Mail, MapPin, Instagram, Send, Clock, Globe } from "lucide-react";
+import flowLogo from "@/assets/flow-logo.png";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -288,6 +289,38 @@ const Index = () => {
         </div>
       </section>
 
+      {/* ═══════ BOOK A SESSION (Calendly) ═══════ */}
+      <section className="py-20 md:py-28 bg-card">
+        <div className="container mx-auto px-6">
+          <RevealSection>
+            <div className="text-center mb-12">
+              <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-6 tracking-tight">
+                Book a <span className="text-primary">Session</span>
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Pick a time that works for you — workshops, private sessions, or a free intro call.
+              </p>
+            </div>
+          </RevealSection>
+
+          <RevealSection>
+            <div className="max-w-3xl mx-auto rounded-2xl overflow-hidden border border-border bg-background shadow-glow">
+              <iframe
+                src="https://calendly.com/findyourflow"
+                width="100%"
+                height="660"
+                frameBorder="0"
+                title="Book a session with Find Your Flow"
+                className="w-full min-h-[580px] md:min-h-[660px]"
+              />
+            </div>
+            <p className="text-center text-xs text-muted-foreground/50 mt-4">
+              Powered by Calendly · You'll receive a confirmation email after booking
+            </p>
+          </RevealSection>
+        </div>
+      </section>
+
       {/* ═══════ WORKSHOPS ═══════ */}
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-6 text-center">
@@ -459,7 +492,7 @@ const Index = () => {
       {/* ═══════ FOOTER ═══════ */}
       <footer className="py-12 border-t border-border">
         <div className="container mx-auto px-6 text-center">
-          <p className="font-heading font-bold text-lg text-foreground mb-2">Find Your Flow</p>
+          <img src={flowLogo} alt="FLOW" className="h-8 mx-auto mb-2" />
           <p className="text-sm text-muted-foreground mb-4">Hula hoop flow dance · Berlin & Delhi · Since 2016</p>
           <div className="flex justify-center gap-6 mb-6">
             <a href="https://www.instagram.com/vanshikabawa" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
