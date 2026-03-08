@@ -5,7 +5,6 @@ import { ArrowRight, Heart, Users, Sparkles, Calendar, Star, Quote, Mail, MapPin
 import flowLogo from "@/assets/flow-logo.png";
 import heroFlow from "@/assets/hero-flow.jpg";
 import { Card, CardContent } from "@/components/ui/card";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
