@@ -280,7 +280,7 @@ const Index = () => {
               <Button
                 variant="outline"
                 size="lg"
-                onClick={() => window.open("https://www.instagram.com/vanshikabawa?igsh=bzcxNnNsM2o4cGFu", "_blank")}
+                onClick={() => window.open("https://www.instagram.com/vanshikabawa/", "_blank")}
                 className="group"
               >
                 <Instagram className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
