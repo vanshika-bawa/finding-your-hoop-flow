@@ -17,6 +17,10 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
           <stop offset="50%" stopColor="hsl(310, 85%, 50%)" />
           <stop offset="100%" stopColor="hsl(290, 80%, 55%)" />
         </linearGradient>
+        <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="hsl(330, 85%, 60%)" />
+          <stop offset="100%" stopColor="hsl(280, 75%, 60%)" />
+        </linearGradient>
       </defs>
 
       {/* F */}
@@ -26,7 +30,7 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
         fontFamily="'Space Grotesk', sans-serif"
         fontSize="32"
         fontWeight="300"
-        fill="white"
+        fill="url(#textGradient)"
       >
         F
       </text>
@@ -38,7 +42,7 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
         fontFamily="'Space Grotesk', sans-serif"
         fontSize="32"
         fontWeight="300"
-        fill="white"
+        fill="url(#textGradient)"
       >
         L
       </text>
@@ -68,7 +72,7 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
         fontFamily="'Space Grotesk', sans-serif"
         fontSize="32"
         fontWeight="300"
-        fill="white"
+        fill="url(#textGradient)"
       >
         W
       </text>
