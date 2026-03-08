@@ -19,63 +19,56 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
         </linearGradient>
       </defs>
 
-      {/* F - thin and flowy */}
+      {/* F */}
       <text
         x="0"
-        y="32"
-        fontFamily="'Georgia', serif"
-        fontSize="34"
-        fontWeight="200"
-        fontStyle="italic"
-        fill="currentColor"
-        letterSpacing="-1"
+        y="31"
+        fontFamily="'Space Grotesk', sans-serif"
+        fontSize="32"
+        fontWeight="300"
+        fill="white"
       >
         F
       </text>
 
-      {/* L - thin and flowy */}
+      {/* L */}
       <text
         x="22"
-        y="32"
-        fontFamily="'Georgia', serif"
-        fontSize="34"
-        fontWeight="200"
-        fontStyle="italic"
-        fill="currentColor"
-        letterSpacing="-1"
+        y="31"
+        fontFamily="'Space Grotesk', sans-serif"
+        fontSize="32"
+        fontWeight="300"
+        fill="white"
       >
         L
       </text>
 
       {/* O - bold hula hoop ring */}
       <circle
-        cx="68"
-        cy="21"
-        r="14"
+        cx="62"
+        cy="20"
+        r="13"
         stroke="url(#hoopGradient)"
         strokeWidth="4.5"
         fill="none"
       />
-      {/* Small highlight on the hoop for glossy effect */}
       <ellipse
-        cx="60"
+        cx="55"
         cy="13"
         rx="4"
-        ry="2"
+        ry="1.5"
         fill="white"
-        opacity="0.35"
+        opacity="0.3"
       />
 
-      {/* W - thin and flowy */}
+      {/* W */}
       <text
-        x="88"
-        y="32"
-        fontFamily="'Georgia', serif"
-        fontSize="34"
-        fontWeight="200"
-        fontStyle="italic"
-        fill="currentColor"
-        letterSpacing="-1"
+        x="82"
+        y="31"
+        fontFamily="'Space Grotesk', sans-serif"
+        fontSize="32"
+        fontWeight="300"
+        fill="white"
       >
         W
       </text>
