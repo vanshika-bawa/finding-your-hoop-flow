@@ -30,7 +30,7 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
         fontFamily="'Space Grotesk', sans-serif"
         fontSize="32"
         fontWeight="300"
-        fill="white"
+        fill="url(#textGradient)"
       >
         F
       </text>
