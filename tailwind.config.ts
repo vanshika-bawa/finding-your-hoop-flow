@@ -24,46 +24,47 @@ export default {
         heading: ["Outfit", "Inter", "sans-serif"],
       },
       colors: {
-        background: "#0f0f0f", // pure black base
-        foreground: "#ffffff", // crisp white text
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
         primary: {
-          DEFAULT: "#ff6b6b", // Berlin red/coral
-          foreground: "#000000",
+          DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
-          DEFAULT: "#4ecdc4", // Berlin teal
-          foreground: "#000000",
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
         },
-        accent: {
-          DEFAULT: "#ffe66d", // Berlin yellow
-          foreground: "#000000",
+        destructive: {
+          DEFAULT: "hsl(var(--destructive))",
+          foreground: "hsl(var(--destructive-foreground))",
         },
         muted: {
-          DEFAULT: "#2a2a2a", // dark gray
-          foreground: "#a0a0a0",
+          DEFAULT: "hsl(var(--muted))",
+          foreground: "hsl(var(--muted-foreground))",
         },
-        // Berlin-specific colors
-        berlin: {
-          red: "#ff6b6b",
-          teal: "#4ecdc4", 
-          yellow: "#ffe66d",
-          purple: "#a8e6cf",
-          orange: "#ff8a80",
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        popover: {
+          DEFAULT: "hsl(var(--popover))",
+          foreground: "hsl(var(--popover-foreground))",
+        },
+        card: {
+          DEFAULT: "hsl(var(--card))",
+          foreground: "hsl(var(--card-foreground))",
         },
       },
       backgroundImage: {
         "hero-gradient":
-          "linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 50%, #ffe66d 100%)",
-       },
-      boxShadow: {
-        neonRed: "0 0 25px rgba(255,107,107,0.8)",
-        neonTeal: "0 0 25px rgba(78,205,196,0.8)",
-        neonYellow: "0 0 25px rgba(255,230,109,0.8)",
-        berlinGlow: "0 0 30px rgba(255,107,107,0.6), 0 0 60px rgba(78,205,196,0.4)",
-        soft: "0 8px 30px rgba(0,0,0,0.25)",
+          "linear-gradient(135deg, hsl(330 80% 60%) 0%, hsl(340 70% 40%) 50%, hsl(0 0% 5%) 100%)",
       },
-      borderRadius: {
-        squircle: "30% / 30%",
+      boxShadow: {
+        glow: "0 0 30px hsl(330 80% 60% / 0.3)",
+        soft: "0 8px 30px rgba(0,0,0,0.4)",
       },
       keyframes: {
         float: {
