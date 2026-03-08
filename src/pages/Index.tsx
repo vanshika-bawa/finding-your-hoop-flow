@@ -90,7 +90,7 @@ const testimonials = [
 ];
 
 const instagramReels = [
-  { url: "https://www.instagram.com/p/Bxy6fwXCc6I/", title: "Explore body & emotions through movement" },
+  { url: "https://www.instagram.com/reel/DNgMvyVNx8E/", title: "Explore body & emotions through movement" },
   { url: "https://www.instagram.com/reel/DG8mepXNiVy/", title: "Body awareness & alignment through flow" },
   { url: "https://www.instagram.com/reel/C-BZfEStyTU/", title: "Finding rhythm in the spin" },
 ];
