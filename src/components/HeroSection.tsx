@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar } from "lucide-react";
+import flowLogo from "@/assets/flow-logo.png";
 
 export const HeroSection = () => {
   return (
@@ -18,7 +19,12 @@ export const HeroSection = () => {
           className="font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl 
                      text-white mb-6 leading-[0.9] tracking-tight"
         >
-          Find Your <span className="text-primary">Flow</span>
+          Find Your{" "}
+          <span className="inline-flex items-baseline">
+            <span className="logo-glossy-container inline-block align-baseline translate-y-1">
+              <img src={flowLogo} alt="FLOW" className="h-10 md:h-14 lg:h-18 w-auto relative z-10" />
+            </span>
+          </span>
         </h1>
 
         <p className="mb-8 max-w-xl mx-auto text-lg md:text-xl leading-relaxed text-white/70 font-sans">
