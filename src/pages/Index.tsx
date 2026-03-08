@@ -318,6 +318,9 @@ const Index = () => {
             </p>
           </RevealSection>
         </div>
+      </section>
+
+      {/* ═══════ WORKSHOPS ═══════ */}
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-6 text-center">
           <RevealSection>
