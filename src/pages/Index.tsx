@@ -3,7 +3,6 @@ import { Navigation } from "@/components/ui/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Heart, Users, Sparkles, Calendar, Star, Quote, Mail, MapPin, Instagram, Send, Clock, Globe } from "lucide-react";
 import flowLogo from "@/assets/flow-logo.png";
-import heroFlow from "@/assets/hero-flow.jpg";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -122,32 +121,19 @@ const Index = () => {
       <Navigation />
 
       {/* ═══════ HERO ═══════ */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Full-bleed hero image — extends behind the fixed header */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src={heroFlow}
-            alt="Hula hoop flow artist with glowing pink and purple light trails"
-            className="w-full h-full object-cover object-center"
-          />
-          {/* Gradient overlays for seamless blending */}
-          <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/30 to-background/90" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-        </div>
-
-        {/* Breathing rings on top of image */}
-        <div className="absolute inset-0 flex items-center justify-center z-[1] opacity-20">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-hero-gradient">
+        <div className="absolute inset-0 flex items-center justify-center z-0 opacity-30">
           <div className="ring w-24 h-24 md:w-32 md:h-32"></div>
           <div className="ring w-48 h-48 md:w-64 md:h-64 animation-delay-[1s]"></div>
           <div className="ring w-72 h-72 md:w-96 md:h-96 animation-delay-[2s]"></div>
           <div className="ring w-[22rem] md:w-[30rem] h-[22rem] md:h-[30rem] animation-delay-[3s]"></div>
         </div>
 
-        <div className="container relative z-10 mx-auto px-6 text-center pt-20">
-          <h1 className="font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-[0.9] tracking-tight drop-shadow-lg">
+        <div className="container relative z-10 mx-auto px-6 text-center">
+          <h1 className="font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-[0.9] tracking-tight">
             Find Your <span className="text-primary">Flow</span>
           </h1>
-          <p className="mb-8 max-w-xl mx-auto text-lg md:text-xl leading-relaxed text-white/80 font-sans drop-shadow-md">
+          <p className="mb-8 max-w-xl mx-auto text-lg md:text-xl leading-relaxed text-white/70 font-sans">
             Transform your relationship with movement — one spin at a time.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -159,13 +145,13 @@ const Index = () => {
               <Calendar className="mr-2" /> Schedule 1-on-1
             </Button>
           </div>
-          <p className="mt-10 text-sm text-white/50 font-sans drop-shadow-sm">
+          <p className="mt-10 text-sm text-white/40 font-sans">
             Teaching in Berlin & Delhi · Online sessions available
           </p>
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float z-10">
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float">
           <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
             <div className="w-1 h-2 bg-white/60 rounded-full animate-pulse"></div>
           </div>
