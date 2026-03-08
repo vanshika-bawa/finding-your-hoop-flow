@@ -3,6 +3,7 @@ import { Navigation } from "@/components/ui/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Heart, Users, Sparkles, Calendar, Star, Quote, Mail, MapPin, Instagram, Send, Clock, Globe } from "lucide-react";
 import flowLogo from "@/assets/flow-logo.png";
+import vanshikaPortrait from "@/assets/vanshika-portrait.png";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
