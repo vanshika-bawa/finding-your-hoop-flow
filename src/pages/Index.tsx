@@ -204,7 +204,7 @@ const Index = () => {
                   <img
                     src={vanshikaPortrait}
                     alt="Vanshika — hula hoop flow teacher"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-[30%_20%]"
                   />
                 </div>
               </div>
