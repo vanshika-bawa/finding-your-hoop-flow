@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Heart, Users, Sparkles, Calendar, Star, Quote, Mail, MapPin, Instagram, Send, Clock, Globe } from "lucide-react";
 import flowLogo from "@/assets/flow-logo.png";
 import vanshikaPortrait from "@/assets/vanshika-portrait.png";
+import yogaPose from "@/assets/yoga-pose.png";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -236,6 +237,21 @@ const Index = () => {
                   <p className="text-xs md:text-sm text-muted-foreground">{desc}</p>
                 </div>
               ))}
+            </div>
+          </RevealSection>
+        </div>
+      </section>
+
+      {/* ═══════ YOGA POSE IMAGE ═══════ */}
+      <section className="py-16 md:py-24">
+        <div className="container mx-auto px-6">
+          <RevealSection>
+            <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-soft">
+              <img
+                src={yogaPose}
+                alt="Yoga and movement practice"
+                className="w-full h-auto object-cover"
+              />
             </div>
           </RevealSection>
         </div>
