@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { Menu, X } from "lucide-react";
-import flowLogo from "@/assets/flow-logo.png";
+import FlowLogo from "@/components/FlowLogo";
 
 const navItems = [
   { name: "Home", path: "/" },
@@ -24,7 +24,7 @@ export const Navigation = () => {
         <div className="flex items-center justify-between">
           <Link to="/" className="hover:scale-105 transition-transform duration-300">
             <div className="logo-glossy-container">
-              <img src={flowLogo} alt="FLOW" className="h-6 md:h-7 w-auto relative z-10" />
+              <FlowLogo height={28} className="text-foreground" />
             </div>
           </Link>
 
@@ -43,7 +43,9 @@ export const Navigation = () => {
                 {item.name}
               </Link>
             ))}
-            <Button variant="flow" size="sm">Book Workshop</Button>
+            <a href="https://calendly.com/vanshikabawa9/30min" target="_blank" rel="noopener noreferrer">
+              <Button variant="flow" size="sm">Book Workshop</Button>
+            </a>
           </div>
 
           <button
@@ -71,7 +73,9 @@ export const Navigation = () => {
                   {item.name}
                 </Link>
               ))}
-              <Button variant="flow" size="sm" className="self-start">Book Workshop</Button>
+              <a href="https://calendly.com/vanshikabawa9/30min" target="_blank" rel="noopener noreferrer">
+                <Button variant="flow" size="sm" className="self-start">Book Workshop</Button>
+              </a>
             </div>
           </div>
         )}
