@@ -46,7 +46,7 @@ export const InstagramFeed = () => {
           Follow the <span className="text-primary">Flow</span>
         </h2>
         <p className="text-muted-foreground mb-6">See the latest from our community on Instagram</p>
-        <Button variant="outline" className="group" onClick={() => window.open('https://www.instagram.com/vanshikabawa?igsh=bzcxNnNsM2o4cGFu', '_blank')}>
+        <Button variant="outline" className="group" onClick={() => window.open('https://www.instagram.com/vanshikabawa/', '_blank')}>
           <ExternalLink className="mr-2 w-4 h-4 group-hover:scale-110 transition-transform" />Follow @vanshikabawa
         </Button>
       </div>

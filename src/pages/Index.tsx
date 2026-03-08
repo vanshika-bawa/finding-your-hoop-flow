@@ -492,7 +492,7 @@ const Index = () => {
                   { icon: MapPin, title: "Berlin", text: "In-person workshops & sessions" },
                   { icon: MapPin, title: "Delhi", text: "In-person workshops & sessions" },
                   { icon: Globe, title: "Online", text: "Available worldwide" },
-                  { icon: Instagram, title: "@vanshikabawa", text: "Daily flow inspiration", link: "https://www.instagram.com/vanshikabawa?igsh=bzcxNnNsM2o4cGFu" },
+                  { icon: Instagram, title: "@vanshikabawa", text: "Daily flow inspiration", link: "https://www.instagram.com/vanshikabawa/" },
                 ].map(({ icon: Icon, title, text, link }) => (
                   <div
                     key={title}
