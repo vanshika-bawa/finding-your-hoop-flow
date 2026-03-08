@@ -101,34 +101,6 @@
   border-radius: 12px !important;
 }
 
-/* === Logo Glossy Container (Instagram-style) === */
-.logo-glossy-container {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 14px;
-  border-radius: 16px;
-  background: linear-gradient(145deg, hsl(330 80% 55%), hsl(280 70% 45%), hsl(330 90% 65%));
-  box-shadow:
-    0 4px 15px rgba(200, 50, 150, 0.4),
-    0 1px 3px rgba(0, 0, 0, 0.3),
-    inset 0 1px 1px rgba(255, 255, 255, 0.3),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.15);
-  position: relative;
-  overflow: hidden;
-}
-
-.logo-glossy-container::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 50%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 100%);
-  border-radius: 16px 16px 0 0;
-  pointer-events: none;
-}
 
 /* === Smooth Scroll === */
 html {
