@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { Menu, X } from "lucide-react";
-import flowLogo from "@/assets/flow-logo.png";
+import FlowLogo from "@/components/FlowLogo";
 
 const navItems = [
   { name: "Home", path: "/" },
