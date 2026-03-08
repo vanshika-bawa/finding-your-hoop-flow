@@ -72,7 +72,7 @@ export const VideoSection = () => {
 
         <div className="mt-16">
           <p className="text-muted-foreground mb-6">Follow me on Instagram for daily flow inspiration!</p>
-          <Button variant="outline" size="lg" onClick={() => window.open('https://www.instagram.com/vanshikabawa?igsh=bzcxNnNsM2o4cGFu', '_blank')} className="group">
+          <Button variant="outline" size="lg" onClick={() => window.open('https://www.instagram.com/vanshikabawa/', '_blank')} className="group">
             <Instagram className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />Follow @vanshikabawa
           </Button>
         </div>

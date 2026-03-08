@@ -280,7 +280,7 @@ const Index = () => {
               <Button
                 variant="outline"
                 size="lg"
-                onClick={() => window.open("https://www.instagram.com/vanshikabawa?igsh=bzcxNnNsM2o4cGFu", "_blank")}
+                onClick={() => window.open("https://www.instagram.com/vanshikabawa/", "_blank")}
                 className="group"
               >
                 <Instagram className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
@@ -492,7 +492,7 @@ const Index = () => {
                   { icon: MapPin, title: "Berlin", text: "In-person workshops & sessions" },
                   { icon: MapPin, title: "Delhi", text: "In-person workshops & sessions" },
                   { icon: Globe, title: "Online", text: "Available worldwide" },
-                  { icon: Instagram, title: "@vanshikabawa", text: "Daily flow inspiration", link: "https://www.instagram.com/vanshikabawa?igsh=bzcxNnNsM2o4cGFu" },
+                  { icon: Instagram, title: "@vanshikabawa", text: "Daily flow inspiration", link: "https://www.instagram.com/vanshikabawa/" },
                 ].map(({ icon: Icon, title, text, link }) => (
                   <div
                     key={title}
