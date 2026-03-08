@@ -1,12 +1,12 @@
 const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?: number }) => {
-  const scale = height / 40;
-  const width = 120 * scale;
+  const scale = height / 32;
+  const width = 88 * scale;
 
   return (
     <svg
       width={width}
       height={height}
-      viewBox="0 0 120 40"
+      viewBox="0 0 88 32"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
@@ -25,10 +25,10 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
 
       {/* F */}
       <text
-        x="5"
-        y="31"
+        x="8"
+        y="25"
         fontFamily="'Space Grotesk', sans-serif"
-        fontSize="32"
+        fontSize="26"
         fontWeight="300"
         fill="url(#textGradient)"
         textAnchor="middle"
@@ -38,10 +38,10 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
 
       {/* L */}
       <text
-        x="27"
-        y="31"
+        x="24"
+        y="25"
         fontFamily="'Space Grotesk', sans-serif"
-        fontSize="32"
+        fontSize="26"
         fontWeight="300"
         fill="url(#textGradient)"
         textAnchor="middle"
@@ -49,37 +49,37 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
         L
       </text>
 
-      {/* O - bold hula hoop ring */}
+      {/* O - hula hoop ring */}
       <circle
-        cx="52"
-        cy="20"
-        r="13"
+        cx="43"
+        cy="16"
+        r="10"
         stroke="url(#hoopGradient)"
-        strokeWidth="4.5"
+        strokeWidth="3.5"
         fill="none"
       >
         <animateTransform
           attributeName="transform"
           type="rotate"
-          from="0 52 20"
-          to="360 52 20"
+          from="0 43 16"
+          to="360 43 16"
           dur="4s"
           repeatCount="indefinite"
         />
       </circle>
       <ellipse
-        cx="45"
-        cy="13"
-        rx="4"
-        ry="1.5"
+        cx="37"
+        cy="10"
+        rx="3"
+        ry="1"
         fill="white"
-        opacity="0.3"
+        opacity="0.25"
       >
         <animateTransform
           attributeName="transform"
           type="rotate"
-          from="0 52 20"
-          to="360 52 20"
+          from="0 43 16"
+          to="360 43 16"
           dur="4s"
           repeatCount="indefinite"
         />
@@ -87,10 +87,10 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
 
       {/* W */}
       <text
-        x="82"
-        y="31"
+        x="66"
+        y="25"
         fontFamily="'Space Grotesk', sans-serif"
-        fontSize="32"
+        fontSize="26"
         fontWeight="300"
         fill="url(#textGradient)"
         textAnchor="middle"
