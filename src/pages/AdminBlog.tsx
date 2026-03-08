@@ -115,12 +115,14 @@ const AdminBlog = () => {
               ))}
             </div>
           ) : posts.length === 0 ? (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground mb-6 text-lg">No blog posts yet. Start sharing your flow journey!</p>
-              <Button variant="flow" onClick={() => navigate("/admin/blog/new")}>
-                <Plus className="w-4 h-4 mr-2" /> Create Your First Post
-              </Button>
-            </div>
+            <Card className="bg-card border-border">
+              <CardContent className="p-12 text-center">
+                <p className="text-muted-foreground mb-4">No blog posts yet</p>
+                <Button variant="flow" onClick={() => navigate("/admin/blog/new")}>
+                  <Plus className="w-4 h-4 mr-2" /> Create Your First Post
+                </Button>
+              </CardContent>
+            </Card>
           ) : (
             <div className="space-y-4">
               {posts.map((post) => (
