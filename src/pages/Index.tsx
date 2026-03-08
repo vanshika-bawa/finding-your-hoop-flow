@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Navigation } from "@/components/ui/navigation";
 import { Button } from "@/components/ui/button";
+import { ArrowRight, Heart, Users, Sparkles, Calendar, Star, Quote, Mail, MapPin, Instagram, Send, Clock, Globe } from "lucide-react";
 import FlowLogo from "@/components/FlowLogo";
 import flowLogo from "@/assets/flow-logo.png";
 import vanshikaPortrait from "@/assets/vanshika-portrait.png";
