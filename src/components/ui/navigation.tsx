@@ -22,8 +22,10 @@ export const Navigation = () => {
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <Link to="/" className="hover:opacity-80 transition-opacity duration-300">
-            <img src={flowLogo} alt="FLOW" className="h-8 md:h-10 w-auto" />
+          <Link to="/" className="hover:scale-105 transition-transform duration-300">
+            <div className="logo-glossy-container">
+              <img src={flowLogo} alt="FLOW" className="h-6 md:h-7 w-auto relative z-10" />
+            </div>
           </Link>
 
           <div className="hidden md:flex items-center space-x-8">
