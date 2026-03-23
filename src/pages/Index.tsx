@@ -1,16 +1,14 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Navigation } from "@/components/ui/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Heart, Users, Sparkles, Calendar, Star, Quote, Mail, MapPin, Instagram, Send, Clock, Globe } from "lucide-react";
 import FlowLogo from "@/components/FlowLogo";
-import flowLogo from "@/assets/flow-logo.png";
 import vanshikaPortrait from "@/assets/vanshika-portrait.png";
 import yogaPose from "@/assets/yoga-pose.png";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { useState } from "react";
 import { toast } from "sonner";
 
 const useScrollReveal = () => {
@@ -518,7 +516,6 @@ const Index = () => {
       {/* ═══════ FOOTER ═══════ */}
       <footer className="py-12 border-t border-border">
         <div className="container mx-auto px-6 text-center">
-          <img src={flowLogo} alt="FLOW" className="h-8 mx-auto mb-2" />
           <p className="text-sm text-muted-foreground mb-4">Hula hoop flow dance · Berlin & Delhi · Since 2016</p>
           <div className="flex justify-center gap-6 mb-6">
             <a href="https://www.instagram.com/vanshikabawa" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
