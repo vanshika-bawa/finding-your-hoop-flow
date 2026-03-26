@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import { Navigation } from "@/components/ui/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Heart, Users, Sparkles, Calendar, Star, Quote, Mail, MapPin, Instagram, Send, Clock, Globe } from "lucide-react";
 import FlowLogo from "@/components/FlowLogo";
 import vanshikaPortrait from "@/assets/vanshika-portrait.png";
-import yogaPose from "@/assets/yoga-pose.png";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { VideoSection } from "@/components/VideoSection";
 
+/* ── Scroll-reveal hook (for lower sections) ── */
 const useScrollReveal = () => {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -33,20 +35,31 @@ const useScrollReveal = () => {
 
 const RevealSection = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => {
   const ref = useScrollReveal();
+  return <div ref={ref} className={`scroll-reveal ${className}`}>{children}</div>;
+};
+
+/* ── Motion text component for section headers ── */
+const AnimatedHeading = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.3 });
   return (
-    <div ref={ref} className={`scroll-reveal ${className}`}>
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 40 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      className={className}
+    >
       {children}
-    </div>
+    </motion.div>
   );
 };
 
+/* ── Instagram embed ── */
 const InstagramEmbed = ({ url, title }: { url: string; title: string }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
-    if ((window as any).instgrm) {
-      (window as any).instgrm.Embeds.process();
-    }
+    if ((window as any).instgrm) (window as any).instgrm.Embeds.process();
   }, []);
 
   return (
@@ -58,16 +71,7 @@ const InstagramEmbed = ({ url, title }: { url: string; title: string }) => {
           data-instgrm-captioned
           data-instgrm-permalink={url}
           data-instgrm-version="14"
-          style={{
-            background: "transparent",
-            border: 0,
-            borderRadius: "12px",
-            margin: "0 auto",
-            maxWidth: "340px",
-            minWidth: "280px",
-            padding: 0,
-            width: "100%",
-          }}
+          style={{ background: "transparent", border: 0, borderRadius: "12px", margin: "0 auto", maxWidth: "340px", minWidth: "280px", padding: 0, width: "100%" }}
         >
           <div style={{ padding: "16px" }}>
             <a href={url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline text-sm">
@@ -80,6 +84,7 @@ const InstagramEmbed = ({ url, title }: { url: string; title: string }) => {
   );
 };
 
+/* ── Data ── */
 const testimonials = [
   { name: "Sarah M.", location: "Berlin", session: "Flow Foundations", text: "I was so nervous to try hooping, but now I flow freely and feel so much more confident in my body!", rating: 5 },
   { name: "Ahmed K.", location: "Delhi", session: "Private 1-on-1", text: "I went from dropping the hoop every few seconds to creating my own flow sequences!", rating: 5 },
@@ -93,19 +98,23 @@ const instagramReels = [
   { url: "https://www.instagram.com/reel/C-BZfEStyTU/", title: "Finding rhythm in the spin" },
 ];
 
+const videoSections = [
+  { word: "movement", videoUrl: "https://videos.pexels.com/video-files/3327510/3327510-uhd_2560_1440_30fps.mp4" },
+  { word: "yoga", videoUrl: "https://videos.pexels.com/video-files/4057411/4057411-uhd_2560_1440_24fps.mp4" },
+  { word: "hoop", videoUrl: "https://videos.pexels.com/video-files/5319460/5319460-uhd_2560_1440_30fps.mp4" },
+  { word: "breathe", videoUrl: "https://videos.pexels.com/video-files/3196269/3196269-uhd_2560_1440_25fps.mp4" },
+];
+
 const Index = () => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
   useEffect(() => {
-    // Load Instagram embed script
     if (!(window as any).instgrm) {
       const script = document.createElement("script");
       script.src = "https://www.instagram.com/embed.js";
       script.async = true;
       document.body.appendChild(script);
-      script.onload = () => {
-        (window as any).instgrm?.Embeds?.process();
-      };
+      script.onload = () => (window as any).instgrm?.Embeds?.process();
     } else {
       (window as any).instgrm.Embeds.process();
     }
@@ -121,55 +130,83 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      {/* ═══════ HERO ═══════ */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-hero-gradient">
-        <div className="absolute inset-0 flex items-center justify-center z-0 opacity-30">
-          <div className="ring w-24 h-24 md:w-32 md:h-32"></div>
-          <div className="ring w-48 h-48 md:w-64 md:h-64 animation-delay-[1s]"></div>
-          <div className="ring w-72 h-72 md:w-96 md:h-96 animation-delay-[2s]"></div>
-          <div className="ring w-[22rem] md:w-[30rem] h-[22rem] md:h-[30rem] animation-delay-[3s]"></div>
-        </div>
+      {/* ═══════ CINEMATIC VIDEO SECTIONS ═══════ */}
+      {videoSections.map((section, i) => (
+        <VideoSection
+          key={section.word}
+          word={section.word}
+          videoUrl={section.videoUrl}
+          index={i}
+        />
+      ))}
 
+      {/* ═══════ "be." — MINIMAL TEXT SECTION ═══════ */}
+      <section className="relative w-full h-screen flex items-center justify-center bg-background">
+        <motion.span
+          initial={{ opacity: 0, scale: 0.8 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+          className="font-heading font-extralight text-[18vw] md:text-[14vw] lg:text-[12vw] leading-none tracking-[-0.04em] text-foreground select-none"
+        >
+          be.
+        </motion.span>
+      </section>
+
+      {/* ═══════ FIND YOUR FLOW — TRANSITION ═══════ */}
+      <section className="py-32 md:py-40 bg-hero-gradient relative overflow-hidden">
         <div className="container relative z-10 mx-auto px-6 text-center">
-          <h1 className="font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-[0.9] tracking-tight flex flex-wrap items-center justify-center gap-x-4">
-            Find Your <FlowLogo height={72} className="inline-block md:hidden" /><FlowLogo height={96} className="hidden md:inline-block lg:hidden" /><FlowLogo height={120} className="hidden lg:inline-block" />
-          </h1>
-          <p className="mb-8 max-w-xl mx-auto text-lg md:text-xl leading-relaxed text-white/70 font-sans">
+          <AnimatedHeading>
+            <h1 className="font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-[0.9] tracking-tight flex flex-wrap items-center justify-center gap-x-4">
+              Find Your <FlowLogo height={72} className="inline-block md:hidden" /><FlowLogo height={96} className="hidden md:inline-block lg:hidden" /><FlowLogo height={120} className="hidden lg:inline-block" />
+            </h1>
+          </AnimatedHeading>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-10 max-w-xl mx-auto text-lg md:text-xl leading-relaxed text-white/70 font-sans"
+          >
             Transform your relationship with movement — one spin at a time.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+          >
             <Button variant="flow" size="lg" className="group">
-              Book a Workshop
-              <ArrowRight className="ml-2 transition-transform group-hover:translate-x-1" />
+              Book a Workshop <ArrowRight className="ml-2 transition-transform group-hover:translate-x-1" />
             </Button>
             <Button variant="outline" size="lg" className="group border-white/20 text-white hover:bg-white/10">
               <Calendar className="mr-2" /> Schedule 1-on-1
             </Button>
-          </div>
-          <p className="mt-10 text-sm text-white/40 font-sans">
+          </motion.div>
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.8 }}
+            className="mt-10 text-sm text-white/40 font-sans"
+          >
             Teaching in Berlin & Delhi · Online sessions available
-          </p>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float">
-          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
-            <div className="w-1 h-2 bg-white/60 rounded-full animate-pulse"></div>
-          </div>
+          </motion.p>
         </div>
       </section>
 
       {/* ═══════ WHY FLOW ═══════ */}
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-6 text-center">
-          <RevealSection>
+          <AnimatedHeading>
             <h2 className="font-heading font-black text-4xl md:text-6xl text-foreground mb-6 tracking-tight">
               Why Choose <span className="text-primary">Flow?</span>
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground mb-16 max-w-2xl mx-auto">
               More than just hula hooping — it's about discovering confidence, creativity, and joy in movement.
             </p>
-          </RevealSection>
+          </AnimatedHeading>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {[
@@ -177,17 +214,22 @@ const Index = () => {
               { icon: Users, title: "Safe Community", desc: "Learn in a supportive, non-judgmental environment where every body and every flow is celebrated." },
               { icon: Sparkles, title: "Creative Expression", desc: "Discover your unique style and express yourself through intuitive, flowing movement." },
             ].map(({ icon: Icon, title, desc }, i) => (
-              <RevealSection key={title} className={`stagger-${i + 1}`}>
-                <div className="text-center group p-6">
-                  <div className="mb-6 flex justify-center">
-                    <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-500">
-                      <Icon className="w-10 h-10 text-primary group-hover:scale-110 transition-transform duration-300" />
-                    </div>
+              <motion.div
+                key={title}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: i * 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="text-center group p-6"
+              >
+                <div className="mb-6 flex justify-center">
+                  <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-500">
+                    <Icon className="w-10 h-10 text-primary group-hover:scale-110 transition-transform duration-300" />
                   </div>
-                  <h3 className="font-heading font-bold text-xl text-foreground mb-4">{title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{desc}</p>
                 </div>
-              </RevealSection>
+                <h3 className="font-heading font-bold text-xl text-foreground mb-4">{title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{desc}</p>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -196,19 +238,13 @@ const Index = () => {
       {/* ═══════ ABOUT ═══════ */}
       <section className="py-20 md:py-28 bg-card">
         <div className="container mx-auto px-6">
-          <RevealSection>
+          <AnimatedHeading>
             <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-16">
-              {/* Portrait */}
               <div className="shrink-0">
                 <div className="w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-primary/30 shadow-lg">
-                  <img
-                    src={vanshikaPortrait}
-                    alt="Vanshika — hula hoop flow teacher"
-                    className="w-full h-full object-cover object-[42%_30%]"
-                  />
+                  <img src={vanshikaPortrait} alt="Vanshika — hula hoop flow teacher" className="w-full h-full object-cover object-[42%_30%]" />
                 </div>
               </div>
-              {/* Text */}
               <div className="text-center md:text-left">
                 <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-8 tracking-tight">
                   My <span className="text-primary">Story</span>
@@ -220,79 +256,82 @@ const Index = () => {
                 </div>
               </div>
             </div>
-          </RevealSection>
+          </AnimatedHeading>
 
-          <RevealSection>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-3xl mx-auto mt-16">
-              {[
-                { icon: Heart, label: "Intuitive", desc: "Trust your body" },
-                { icon: Users, label: "Supportive", desc: "Safe space for all" },
-                { icon: Globe, label: "Inclusive", desc: "Every body belongs" },
-                { icon: Sparkles, label: "Playful", desc: "Joy in movement" },
-              ].map(({ icon: Icon, label, desc }) => (
-                <div key={label} className="text-center p-4 md:p-6 rounded-2xl border border-border bg-background hover:border-primary/30 transition-colors duration-500">
-                  <Icon className="w-7 h-7 text-primary mx-auto mb-3" />
-                  <h3 className="font-semibold text-foreground text-sm md:text-base">{label}</h3>
-                  <p className="text-xs md:text-sm text-muted-foreground">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </RevealSection>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-3xl mx-auto mt-16">
+            {[
+              { icon: Heart, label: "Intuitive", desc: "Trust your body" },
+              { icon: Users, label: "Supportive", desc: "Safe space for all" },
+              { icon: Globe, label: "Inclusive", desc: "Every body belongs" },
+              { icon: Sparkles, label: "Playful", desc: "Joy in movement" },
+            ].map(({ icon: Icon, label, desc }, i) => (
+              <motion.div
+                key={label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+                className="text-center p-4 md:p-6 rounded-2xl border border-border bg-background hover:border-primary/30 transition-colors duration-500"
+              >
+                <Icon className="w-7 h-7 text-primary mx-auto mb-3" />
+                <h3 className="font-semibold text-foreground text-sm md:text-base">{label}</h3>
+                <p className="text-xs md:text-sm text-muted-foreground">{desc}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
-      </section>
-
-      {/* ═══════ FULL-WIDTH IMAGE BREAK ═══════ */}
-      <section className="relative w-full h-[40vh] md:h-[55vh] overflow-hidden">
-        <img
-          src={yogaPose}
-          alt="Yoga and movement practice"
-          className="w-full h-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-card via-transparent to-background" />
       </section>
 
       {/* ═══════ INSTAGRAM REELS ═══════ */}
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-6">
-          <RevealSection>
-            <div className="text-center mb-16">
-              <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-6 tracking-tight">
-                Watch the <span className="text-primary">Flow</span>
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                See the magic of hula hoop flow in action
-              </p>
-            </div>
-          </RevealSection>
+          <AnimatedHeading className="text-center mb-16">
+            <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-6 tracking-tight">
+              Watch the <span className="text-primary">Flow</span>
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              See the magic of hula hoop flow in action
+            </p>
+          </AnimatedHeading>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {instagramReels.map((reel, i) => (
-              <RevealSection key={reel.url} className={`stagger-${i + 1}`}>
+              <motion.div
+                key={reel.url}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: i * 0.15 }}
+              >
                 <InstagramEmbed url={reel.url} title={reel.title} />
-              </RevealSection>
+              </motion.div>
             ))}
           </div>
 
-          <RevealSection>
-            <div className="text-center mt-12">
-              <Button
-                variant="outline"
-                size="lg"
-                onClick={() => window.open("https://www.instagram.com/vanshikabawa/", "_blank")}
-                className="group"
-              >
-                <Instagram className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
-                Follow @vanshikabawa
-              </Button>
-            </div>
-          </RevealSection>
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="text-center mt-12"
+          >
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={() => window.open("https://www.instagram.com/vanshikabawa/", "_blank")}
+              className="group"
+            >
+              <Instagram className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
+              Follow @vanshikabawa
+            </Button>
+          </motion.div>
         </div>
       </section>
 
       {/* ═══════ CTA BANNER ═══════ */}
       <section className="py-20 md:py-28 bg-hero-gradient">
         <div className="container mx-auto px-6 text-center">
-          <RevealSection>
+          <AnimatedHeading>
             <div className="max-w-2xl mx-auto">
               <h2 className="font-heading font-black text-4xl md:text-5xl text-white mb-6 tracking-tight">
                 Ready to Find Your Flow?
@@ -309,23 +348,21 @@ const Index = () => {
                 </Button>
               </div>
             </div>
-          </RevealSection>
+          </AnimatedHeading>
         </div>
       </section>
 
       {/* ═══════ BOOK A SESSION (Calendly) ═══════ */}
       <section className="py-20 md:py-28 bg-card">
         <div className="container mx-auto px-6">
-          <RevealSection>
-            <div className="text-center mb-12">
-              <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-6 tracking-tight">
-                Book a <span className="text-primary">Session</span>
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Pick a time that works for you — workshops, private sessions, or a free intro call.
-              </p>
-            </div>
-          </RevealSection>
+          <AnimatedHeading className="text-center mb-12">
+            <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-6 tracking-tight">
+              Book a <span className="text-primary">Session</span>
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Pick a time that works for you — workshops, private sessions, or a free intro call.
+            </p>
+          </AnimatedHeading>
 
           <RevealSection>
             <div className="max-w-3xl mx-auto rounded-2xl overflow-hidden border border-border bg-background shadow-glow">
@@ -348,14 +385,14 @@ const Index = () => {
       {/* ═══════ WORKSHOPS ═══════ */}
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-6 text-center">
-          <RevealSection>
+          <AnimatedHeading>
             <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-4 tracking-tight">
               Workshops & <span className="text-primary">Sessions</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-12">
               Find the perfect learning experience for your flow journey
             </p>
-          </RevealSection>
+          </AnimatedHeading>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {[
@@ -363,7 +400,13 @@ const Index = () => {
               { title: "Tricks & Transitions", desc: "Take your flow to the next level.", duration: "2 hours", price: "€45", capacity: "4-6 people" },
               { title: "Kids Flow", desc: "Playful movement for ages 6-14.", duration: "60 min", price: "€25", capacity: "8-10 kids" },
             ].map((w, i) => (
-              <RevealSection key={w.title} className={`stagger-${i + 1}`}>
+              <motion.div
+                key={w.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: i * 0.12 }}
+              >
                 <Card className="bg-card border-border hover:border-primary/30 transition-all duration-500 h-full">
                   <CardContent className="p-6 md:p-8 text-center">
                     <h3 className="font-heading font-bold text-xl text-foreground mb-2">{w.title}</h3>
@@ -376,11 +419,16 @@ const Index = () => {
                     <Button variant="flow" size="sm" className="w-full">Book Now</Button>
                   </CardContent>
                 </Card>
-              </RevealSection>
+              </motion.div>
             ))}
           </div>
 
-          <RevealSection>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+          >
             <Card className="max-w-md mx-auto mt-12 bg-card border-primary/20">
               <CardContent className="p-6 md:p-8 text-center">
                 <h3 className="font-heading font-bold text-xl text-foreground mb-2">1-on-1 Private Sessions</h3>
@@ -390,25 +438,29 @@ const Index = () => {
                 <Button variant="flow" size="sm" className="w-full">Schedule Session</Button>
               </CardContent>
             </Card>
-          </RevealSection>
+          </motion.div>
         </div>
       </section>
 
       {/* ═══════ TESTIMONIALS ═══════ */}
       <section className="py-20 md:py-28 bg-card">
         <div className="container mx-auto px-6">
-          <RevealSection>
-            <div className="text-center mb-16">
-              <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-6 tracking-tight">
-                Student <span className="text-primary">Stories</span>
-              </h2>
-              <p className="text-lg text-muted-foreground">Hear from amazing humans who found their flow</p>
-            </div>
-          </RevealSection>
+          <AnimatedHeading className="text-center mb-16">
+            <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-6 tracking-tight">
+              Student <span className="text-primary">Stories</span>
+            </h2>
+            <p className="text-lg text-muted-foreground">Hear from amazing humans who found their flow</p>
+          </AnimatedHeading>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {testimonials.map((t, i) => (
-              <RevealSection key={i} className={`stagger-${(i % 2) + 1}`}>
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: (i % 2) * 0.15 }}
+              >
                 <Card className="bg-background border-border hover:border-primary/20 transition-colors duration-500 h-full">
                   <CardContent className="p-6 md:p-8 relative">
                     <Quote className="w-6 h-6 text-primary/20 absolute top-6 right-6" />
@@ -424,42 +476,49 @@ const Index = () => {
                     </div>
                   </CardContent>
                 </Card>
-              </RevealSection>
+              </motion.div>
             ))}
           </div>
 
-          <RevealSection>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto mt-16">
-              {[
-                { val: "8+", label: "Years Teaching" },
-                { val: "500+", label: "Students" },
-                { val: "2", label: "Cities" },
-                { val: "∞", label: "Flow Possibilities" },
-              ].map(({ val, label }) => (
-                <div key={label} className="text-center">
-                  <div className="text-3xl md:text-4xl font-bold text-primary mb-1">{val}</div>
-                  <div className="text-xs md:text-sm text-muted-foreground">{label}</div>
-                </div>
-              ))}
-            </div>
-          </RevealSection>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto mt-16"
+          >
+            {[
+              { val: "8+", label: "Years Teaching" },
+              { val: "500+", label: "Students" },
+              { val: "2", label: "Cities" },
+              { val: "∞", label: "Flow Possibilities" },
+            ].map(({ val, label }) => (
+              <div key={label} className="text-center">
+                <div className="text-3xl md:text-4xl font-bold text-primary mb-1">{val}</div>
+                <div className="text-xs md:text-sm text-muted-foreground">{label}</div>
+              </div>
+            ))}
+          </motion.div>
         </div>
       </section>
 
       {/* ═══════ CONTACT ═══════ */}
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-6">
-          <RevealSection>
-            <div className="text-center mb-16">
-              <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-6 tracking-tight">
-                Get in <span className="text-primary">Touch</span>
-              </h2>
-              <p className="text-lg text-muted-foreground">Ready to start your flow journey? I'd love to hear from you!</p>
-            </div>
-          </RevealSection>
+          <AnimatedHeading className="text-center mb-16">
+            <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-6 tracking-tight">
+              Get in <span className="text-primary">Touch</span>
+            </h2>
+            <p className="text-lg text-muted-foreground">Ready to start your flow journey? I'd love to hear from you!</p>
+          </AnimatedHeading>
 
           <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
-            <RevealSection className="stagger-1">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
               <Card className="bg-card border-border h-full">
                 <CardContent className="p-6 md:p-8">
                   <form onSubmit={handleSubmit} className="space-y-5">
@@ -481,34 +540,38 @@ const Index = () => {
                   </form>
                 </CardContent>
               </Card>
-            </RevealSection>
+            </motion.div>
 
-            <RevealSection className="stagger-2">
-              <div className="space-y-4">
-                {[
-                  { icon: Mail, title: "Email", text: "hello@findyourflow.com" },
-                  { icon: MapPin, title: "Berlin", text: "In-person workshops & sessions" },
-                  { icon: MapPin, title: "Delhi", text: "In-person workshops & sessions" },
-                  { icon: Globe, title: "Online", text: "Available worldwide" },
-                  { icon: Instagram, title: "@vanshikabawa", text: "Daily flow inspiration", link: "https://www.instagram.com/vanshikabawa/" },
-                ].map(({ icon: Icon, title, text, link }) => (
-                  <div
-                    key={title}
-                    className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary/20 transition-colors duration-500 cursor-default"
-                    onClick={link ? () => window.open(link, "_blank") : undefined}
-                    style={link ? { cursor: "pointer" } : {}}
-                  >
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                      <Icon className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-foreground text-sm">{title}</p>
-                      <p className="text-xs text-muted-foreground">{text}</p>
-                    </div>
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.15 }}
+              className="space-y-4"
+            >
+              {[
+                { icon: Mail, title: "Email", text: "hello@findyourflow.com" },
+                { icon: MapPin, title: "Berlin", text: "In-person workshops & sessions" },
+                { icon: MapPin, title: "Delhi", text: "In-person workshops & sessions" },
+                { icon: Globe, title: "Online", text: "Available worldwide" },
+                { icon: Instagram, title: "@vanshikabawa", text: "Daily flow inspiration", link: "https://www.instagram.com/vanshikabawa/" },
+              ].map(({ icon: Icon, title, text, link }) => (
+                <div
+                  key={title}
+                  className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary/20 transition-colors duration-500 cursor-default"
+                  onClick={link ? () => window.open(link, "_blank") : undefined}
+                  style={link ? { cursor: "pointer" } : {}}
+                >
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5 text-primary" />
                   </div>
-                ))}
-              </div>
-            </RevealSection>
+                  <div>
+                    <p className="font-semibold text-foreground text-sm">{title}</p>
+                    <p className="text-xs text-muted-foreground">{text}</p>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
           </div>
         </div>
       </section>
