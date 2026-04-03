@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Heart, Users, Sparkles, Calendar, Star, Quote, Mail, MapPin, Instagram, Send, Clock, Globe } from "lucide-react";
 import FlowLogo from "@/components/FlowLogo";
 import vanshikaPortrait from "@/assets/vanshika-portrait.png";
+import hoopVideo from "@/assets/fyf-hoop-video.mov";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -99,7 +100,7 @@ const instagramReels = [
 ];
 
 const videoSections = [
-  { word: "movement", videoUrl: "https://videos.pexels.com/video-files/3327510/3327510-uhd_2560_1440_30fps.mp4" },
+  { word: "movement", videoUrl: hoopVideo },
   { word: "yoga", videoUrl: "https://videos.pexels.com/video-files/4057411/4057411-uhd_2560_1440_24fps.mp4" },
   { word: "hoop", videoUrl: "https://videos.pexels.com/video-files/5319460/5319460-uhd_2560_1440_30fps.mp4" },
   { word: "breathe", videoUrl: "https://videos.pexels.com/video-files/3196269/3196269-uhd_2560_1440_25fps.mp4" },
