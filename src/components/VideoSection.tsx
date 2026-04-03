@@ -8,7 +8,7 @@ interface VideoSectionProps {
   overlay?: "dark" | "light";
 }
 
-export const VideoSection = ({ word, videoUrl, index, overlay = "dark" }: VideoSectionProps) => {
+export const VideoSection = ({ word, videoUrl="src/assets/fyf-hoop-video.mov", index, overlay = "dark" }: VideoSectionProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
 
