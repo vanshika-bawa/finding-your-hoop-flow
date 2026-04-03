@@ -178,10 +178,10 @@ const Index = () => {
             transition={{ duration: 0.8, delay: 0.5 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <Button variant="flow" size="lg" className="group">
+            <Button variant="flow" size="lg" className="group" onClick={() => document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' })}>
               Book a Workshop <ArrowRight className="ml-2 transition-transform group-hover:translate-x-1" />
             </Button>
-            <Button variant="outline" size="lg" className="group border-white/20 text-white hover:bg-white/10">
+            <Button variant="outline" size="lg" className="group border-white/20 text-white hover:bg-white/10" onClick={() => document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' })}>
               <Calendar className="mr-2" /> Schedule 1-on-1
             </Button>
           </motion.div>
