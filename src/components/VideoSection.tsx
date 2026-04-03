@@ -32,16 +32,19 @@ export const VideoSection = ({ word, videoUrl="src/assets/fyf-hoop-video.mov", i
       className="relative w-full h-screen flex items-center justify-center overflow-hidden"
     >
       {/* Video Background */}
-      <video
+      <motion.video
         autoPlay
         muted
         loop
         playsInline
+        initial={{ opacity: 0 }}
+        animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ duration: 1.5, ease: "easeInOut" }}
         className="absolute inset-0 w-full h-full object-cover"
         style={{ filter: "brightness(0.6) saturate(1.1)" }}
       >
         <source src={videoUrl} type="video/mp4" />
-      </video>
+      </motion.video>
 
       {/* Overlay */}
       <div
