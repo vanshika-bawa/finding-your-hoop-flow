@@ -43,9 +43,7 @@ export const Navigation = () => {
                 {item.name}
               </Link>
             ))}
-            <a href="https://calendly.com/vanshikabawa9/30min" target="_blank" rel="noopener noreferrer">
-              <Button variant="flow" size="sm">Book Workshop</Button>
-            </a>
+            <Button variant="flow" size="sm" onClick={() => document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' })}>Book Workshop</Button>
           </div>
 
           <button
@@ -73,9 +71,7 @@ export const Navigation = () => {
                   {item.name}
                 </Link>
               ))}
-              <a href="https://calendly.com/vanshikabawa9/30min" target="_blank" rel="noopener noreferrer">
-                <Button variant="flow" size="sm" className="self-start">Book Workshop</Button>
-              </a>
+              <Button variant="flow" size="sm" className="self-start" onClick={() => document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' })}>Book Workshop</Button>
             </div>
           </div>
         )}

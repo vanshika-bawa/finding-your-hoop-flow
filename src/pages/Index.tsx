@@ -178,10 +178,10 @@ const Index = () => {
             transition={{ duration: 0.8, delay: 0.5 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <Button variant="flow" size="lg" className="group">
+            <Button variant="flow" size="lg" className="group" onClick={() => document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' })}>
               Book a Workshop <ArrowRight className="ml-2 transition-transform group-hover:translate-x-1" />
             </Button>
-            <Button variant="outline" size="lg" className="group border-white/20 text-white hover:bg-white/10">
+            <Button variant="outline" size="lg" className="group border-white/20 text-white hover:bg-white/10" onClick={() => document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' })}>
               <Calendar className="mr-2" /> Schedule 1-on-1
             </Button>
           </motion.div>
@@ -341,10 +341,10 @@ const Index = () => {
                 Join me in Berlin, Delhi, or online. Your movement journey starts with a single spin.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button variant="flow" size="lg" className="group">
+                <Button variant="flow" size="lg" className="group" onClick={() => document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' })}>
                   Book a Workshop <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
-                <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10">
+                <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10" onClick={() => document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' })}>
                   <Calendar className="mr-2" /> Schedule 1-on-1
                 </Button>
               </div>
@@ -354,7 +354,7 @@ const Index = () => {
       </section>
 
       {/* ═══════ BOOK A SESSION (Calendly) ═══════ */}
-      <section className="py-20 md:py-28 bg-card">
+      <section id="book-a-session" className="py-20 md:py-28 bg-card">
         <div className="container mx-auto px-6">
           <AnimatedHeading className="text-center mb-12">
             <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-6 tracking-tight">
