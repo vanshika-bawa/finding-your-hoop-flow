@@ -99,7 +99,7 @@ const instagramReels = [
 ];
 
 const videoSections = [
-  { word: "movement", videoUrl: "https://videos.pexels.com/video-files/3327510/3327510-uhd_2560_1440_30fps.mp4" },
+  { word: "movement", videoUrl: new URL("@/assets/fyf-hoop-video.mov", import.meta.url).href },
   { word: "yoga", videoUrl: "https://videos.pexels.com/video-files/4057411/4057411-uhd_2560_1440_24fps.mp4" },
   { word: "hoop", videoUrl: "https://videos.pexels.com/video-files/5319460/5319460-uhd_2560_1440_30fps.mp4" },
   { word: "breathe", videoUrl: "https://videos.pexels.com/video-files/3196269/3196269-uhd_2560_1440_25fps.mp4" },
