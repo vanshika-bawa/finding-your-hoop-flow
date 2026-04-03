@@ -50,6 +50,7 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
       </text>
 
       {/* O - hula hoop ring */}
+      {/* O - breathing hula hoop ring */}
       <circle
         cx="43"
         cy="16"
@@ -58,32 +59,23 @@ const FlowLogo = ({ className = "", height = 32 }: { className?: string; height?
         strokeWidth="3.5"
         fill="none"
       >
-        <animateTransform
-          attributeName="transform"
-          type="rotate"
-          from="0 43 16"
-          to="360 43 16"
-          dur="4s"
+        <animate
+          attributeName="r"
+          values="9;11;9"
+          dur="3s"
           repeatCount="indefinite"
+          calcMode="spline"
+          keySplines="0.4 0 0.2 1;0.4 0 0.2 1"
+        />
+        <animate
+          attributeName="stroke-opacity"
+          values="0.8;1;0.8"
+          dur="3s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keySplines="0.4 0 0.2 1;0.4 0 0.2 1"
         />
       </circle>
-      <ellipse
-        cx="37"
-        cy="10"
-        rx="3"
-        ry="1"
-        fill="white"
-        opacity="0.25"
-      >
-        <animateTransform
-          attributeName="transform"
-          type="rotate"
-          from="0 43 16"
-          to="360 43 16"
-          dur="4s"
-          repeatCount="indefinite"
-        />
-      </ellipse>
 
       {/* W */}
       <text

@@ -354,7 +354,7 @@ const Index = () => {
       </section>
 
       {/* ═══════ BOOK A SESSION (Calendly) ═══════ */}
-      <section className="py-20 md:py-28 bg-card">
+      <section id="book-a-session" className="py-20 md:py-28 bg-card">
         <div className="container mx-auto px-6">
           <AnimatedHeading className="text-center mb-12">
             <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-6 tracking-tight">
