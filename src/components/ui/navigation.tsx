@@ -43,7 +43,13 @@ export const Navigation = () => {
                 {item.name}
               </Link>
             ))}
-            <Button variant="flow" size="sm" onClick={() => document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' })}>Book Workshop</Button>
+            <Button variant="flow" size="sm" onClick={() => {
+              if (window.location.pathname === '/') {
+                document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' });
+              } else {
+                window.location.href = '/#book-a-session';
+              }
+            }}>Book Session</Button>
           </div>
 
           <button
