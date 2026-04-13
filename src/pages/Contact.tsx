@@ -5,9 +5,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { AnimatedHoop } from "@/components/AnimatedHoop";
 import { Mail, MapPin, Instagram, Send, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
+import { Footer } from "@/components/Footer";
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -29,8 +29,7 @@ export default function Contact() {
       <main className="pt-24">
         <section className="py-16 bg-hero-gradient">
           <div className="container mx-auto px-6 text-center">
-            <div className="mb-8 flex justify-center"><AnimatedHoop size="lg" /></div>
-            <h1 className="font-display font-bold text-4xl md:text-6xl text-white mb-6">
+            <h1 className="font-heading font-bold text-4xl md:text-6xl text-white mb-6">
               Get in <span className="text-primary">Touch</span>
             </h1>
             <p className="text-xl text-white/60 max-w-2xl mx-auto">
@@ -44,7 +43,7 @@ export default function Contact() {
             <div className="max-w-4xl mx-auto grid lg:grid-cols-2 gap-12">
               <Card className="shadow-glow bg-card border-border">
                 <CardHeader>
-                  <CardTitle className="font-display text-2xl text-foreground flex items-center gap-3">
+                  <CardTitle className="font-heading text-2xl text-foreground flex items-center gap-3">
                     <MessageCircle className="w-6 h-6 text-primary" />Send a Message
                   </CardTitle>
                 </CardHeader>
@@ -79,13 +78,13 @@ export default function Contact() {
                       <p><span className="font-medium text-foreground">Online</span> — Worldwide</p>
                     </div>
                   ), desc: "" },
-                  { icon: Instagram, title: "Follow the Flow", content: <a href="https://instagram.com/findyourflow" className="inline-flex items-center gap-2 text-primary font-medium hover:underline" target="_blank" rel="noopener noreferrer">@findyourflow</a>, desc: "Daily flow inspiration and student spotlights." },
+                  { icon: Instagram, title: "Follow the Flow", content: <a href="https://www.instagram.com/vanshikabawa/" className="inline-flex items-center gap-2 text-primary font-medium hover:underline" target="_blank" rel="noopener noreferrer">@vanshikabawa</a>, desc: "Daily flow inspiration and student spotlights." },
                 ].map(({ icon: Icon, title, content, desc }) => (
                   <Card key={title} className="bg-card border-border">
                     <CardContent className="p-6">
                       <div className="flex items-center gap-3 mb-3">
                         <Icon className="w-5 h-5 text-primary" />
-                        <h3 className="font-display font-semibold text-lg text-foreground">{title}</h3>
+                        <h3 className="font-heading font-semibold text-lg text-foreground">{title}</h3>
                       </div>
                       {desc && <p className="text-muted-foreground text-sm mb-2">{desc}</p>}
                       {content}
@@ -100,12 +99,12 @@ export default function Contact() {
         <section className="py-20 bg-muted">
           <div className="container mx-auto px-6">
             <div className="max-w-4xl mx-auto text-center">
-              <h2 className="font-display font-bold text-3xl md:text-4xl text-foreground mb-12">FAQ</h2>
+              <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-12">FAQ</h2>
               <div className="grid md:grid-cols-2 gap-8 text-left">
                 {[
                   { q: "Do I need experience?", a: "Absolutely not! I specialize in working with complete beginners." },
                   { q: "What should I bring?", a: "Just comfortable clothes and a water bottle. I provide all the hoops." },
-                  { q: "How do I book a session?", a: "Send me a message through this form or email me directly." },
+                  { q: "How do I book a session?", a: "Send me a message through this form or book directly via Calendly on the homepage." },
                   { q: "Are online sessions effective?", a: "Yes! Many students have had amazing breakthroughs in online sessions." },
                 ].map(({ q, a }) => (
                   <div key={q}>
@@ -118,6 +117,7 @@ export default function Contact() {
           </div>
         </section>
       </main>
+      <Footer />
     </div>
   );
 }

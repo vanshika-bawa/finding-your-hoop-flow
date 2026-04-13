@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Calendar, ArrowRight } from "lucide-react";
 import { format } from "date-fns";
+import { Footer } from "@/components/Footer";
 
 interface BlogPost {
   id: string;
@@ -34,9 +35,9 @@ const Blog = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col">
       <Navigation />
-      <main className="pt-24 pb-20">
+      <main className="pt-24 pb-20 flex-1">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
             <h1 className="font-heading font-black text-4xl md:text-6xl text-foreground mb-4 tracking-tight">
@@ -100,6 +101,7 @@ const Blog = () => {
           )}
         </div>
       </main>
+      <Footer />
     </div>
   );
 };

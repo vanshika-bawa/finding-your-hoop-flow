@@ -1,8 +1,11 @@
 import { Navigation } from "@/components/ui/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { AnimatedHoop } from "@/components/AnimatedHoop";
 import { Star, Quote } from "lucide-react";
+import { Footer } from "@/components/Footer";
+import { Link } from "react-router-dom";
+
+const CALENDLY_URL = "https://calendly.com/vanshikabawa9/45min";
 
 const testimonials = [
   { name: "Sarah M.", location: "Berlin", session: "Flow Foundations Workshop", text: "I was so nervous to try hooping, but the supportive environment made all the difference. Now I flow freely and feel so much more confident in my body!", rating: 5 },
@@ -19,8 +22,7 @@ export default function Testimonials() {
       <main className="pt-24">
         <section className="py-16 bg-hero-gradient">
           <div className="container mx-auto px-6 text-center">
-            <div className="mb-8 flex justify-center"><AnimatedHoop size="lg" /></div>
-            <h1 className="font-display font-bold text-4xl md:text-6xl text-white mb-6">
+            <h1 className="font-heading font-bold text-4xl md:text-6xl text-white mb-6">
               Student <span className="text-primary">Stories</span>
             </h1>
             <p className="text-xl text-white/60 max-w-2xl mx-auto">
@@ -56,7 +58,7 @@ export default function Testimonials() {
 
         <section className="py-20 bg-hero-gradient">
           <div className="container mx-auto px-6 text-center">
-            <h2 className="font-display font-bold text-3xl md:text-4xl text-white mb-12">Transforming Lives Through Movement</h2>
+            <h2 className="font-heading font-bold text-3xl md:text-4xl text-white mb-12">Transforming Lives Through Movement</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
               {[
                 { val: "8+", label: "Years Teaching" },
@@ -75,15 +77,16 @@ export default function Testimonials() {
 
         <section className="py-20">
           <div className="container mx-auto px-6 text-center">
-            <h2 className="font-display font-bold text-3xl md:text-4xl text-foreground mb-6">Ready to write your own flow story?</h2>
+            <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-6">Ready to write your own flow story?</h2>
             <p className="text-lg text-muted-foreground mb-8">Your transformation starts with a single spin.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="flow" size="lg">Start Your Journey</Button>
-              <Button variant="outline" size="lg">Learn More</Button>
+              <Button variant="flow" size="lg" onClick={() => window.open(CALENDLY_URL, "_blank")}>Start Your Journey</Button>
+              <Link to="/workshops"><Button variant="outline" size="lg">View Workshops</Button></Link>
             </div>
           </div>
         </section>
       </main>
+      <Footer />
     </div>
   );
 }
