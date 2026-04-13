@@ -1,7 +1,9 @@
-import { AnimatedHoop } from "@/components/AnimatedHoop";
 import { Navigation } from "@/components/ui/navigation";
 import { Button } from "@/components/ui/button";
 import { Heart, Users, Globe, Sparkles } from "lucide-react";
+import { Footer } from "@/components/Footer";
+import { Link } from "react-router-dom";
+import vanshikaPortrait from "@/assets/vanshika-portrait.png";
 
 export default function About() {
   return (
@@ -9,13 +11,9 @@ export default function About() {
       <Navigation />
       
       <main className="pt-24">
-        {/* Hero Section */}
         <section className="py-16 bg-hero-gradient">
           <div className="container mx-auto px-6 text-center">
-            <div className="mb-8 flex justify-center">
-              <AnimatedHoop size="lg" />
-            </div>
-            <h1 className="font-display font-bold text-4xl md:text-6xl text-white mb-6">
+            <h1 className="font-heading font-bold text-4xl md:text-6xl text-white mb-6">
               About <span className="text-primary">My Journey</span>
             </h1>
             <p className="text-xl text-white/60 max-w-2xl mx-auto">
@@ -24,21 +22,26 @@ export default function About() {
           </div>
         </section>
 
-        {/* Story Section */}
         <section className="py-20">
           <div className="container mx-auto px-6">
-            <div className="max-w-3xl mx-auto text-center mb-20">
-              <h2 className="font-display font-bold text-3xl md:text-4xl text-foreground mb-6">My Story</h2>
-              <div className="space-y-4 text-lg text-muted-foreground">
-                <p>I discovered hula hooping in 2016, completely by accident. Like many people, I was intimidated by the hoop at first — it seemed impossible, graceful, and definitely not for me.</p>
-                <p>But something magical happened when I started moving with it. The hoop became my teacher, showing me how to be present, playful, and connected to my body in ways I had never experienced.</p>
-                <p>As a self-taught dancer, I learned that there's no "right" way to move. Every body is different, every flow is unique, and that's exactly what makes it beautiful.</p>
+            <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-16 mb-20">
+              <div className="shrink-0">
+                <div className="w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-primary/30 shadow-lg">
+                  <img src={vanshikaPortrait} alt="Vanshika — hula hoop flow teacher" className="w-full h-full object-cover object-[42%_30%]" />
+                </div>
+              </div>
+              <div className="text-center md:text-left">
+                <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-6">My Story</h2>
+                <div className="space-y-4 text-lg text-muted-foreground">
+                  <p>I discovered hula hooping in 2016, completely by accident. Like many people, I was intimidated by the hoop at first — it seemed impossible, graceful, and definitely not for me.</p>
+                  <p>But something magical happened when I started moving with it. The hoop became my teacher, showing me how to be present, playful, and connected to my body in ways I had never experienced.</p>
+                  <p>As a self-taught dancer, I learned that there's no "right" way to move. Every body is different, every flow is unique, and that's exactly what makes it beautiful.</p>
+                </div>
               </div>
             </div>
 
-            {/* Teaching Philosophy */}
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="font-display font-bold text-3xl md:text-4xl text-foreground mb-6">My Teaching Style</h2>
+              <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-6">My Teaching Style</h2>
               <div className="space-y-4 text-lg text-muted-foreground mb-12">
                 <p>Since 2016, I've been sharing this practice with others, helping them move from "I could never do that" to flowing with confidence and creativity.</p>
                 <p>Whether you're picking up a hoop for the first time or looking to deepen your flow, my approach is always intuitive, supportive, and movement-focused.</p>
@@ -62,24 +65,28 @@ export default function About() {
           </div>
         </section>
 
-        {/* CTA Section */}
         <section className="py-20 bg-hero-gradient">
           <div className="container mx-auto px-6 text-center">
             <div className="max-w-2xl mx-auto">
-              <h2 className="font-display font-bold text-3xl md:text-4xl text-white mb-6">
+              <h2 className="font-heading font-bold text-3xl md:text-4xl text-white mb-6">
                 Ready to start your flow journey?
               </h2>
               <p className="text-lg text-white/60 mb-8">
                 Join me in Berlin, Delhi, or online for a transformative movement experience.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button variant="flow" size="lg">Book a Workshop</Button>
-                <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10">Get in Touch</Button>
+                <Link to="/workshops">
+                  <Button variant="flow" size="lg">Book a Workshop</Button>
+                </Link>
+                <Link to="/contact">
+                  <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10">Get in Touch</Button>
+                </Link>
               </div>
             </div>
           </div>
         </section>
       </main>
+      <Footer />
     </div>
   );
 }

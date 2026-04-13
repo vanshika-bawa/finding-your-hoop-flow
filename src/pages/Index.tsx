@@ -6,12 +6,18 @@ import { ArrowRight, Heart, Users, Sparkles, Calendar, Star, Quote, Mail, MapPin
 import FlowLogo from "@/components/FlowLogo";
 import vanshikaPortrait from "@/assets/vanshika-portrait.png";
 import hoopVideo from "@/assets/fyf-hoop-video.mov";
+import yogaVideo from "@/assets/yoga-placeholder.mp4.asset.json";
+import breatheVideo from "@/assets/breathe-placeholder.mp4.asset.json";
+import hoopPlaceholderVideo from "@/assets/hoop-placeholder.mp4.asset.json";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { VideoSection } from "@/components/VideoSection";
+import { Footer } from "@/components/Footer";
+
+const CALENDLY_URL = "https://calendly.com/vanshikabawa9/45min";
 
 /* ── Scroll-reveal hook (for lower sections) ── */
 const useScrollReveal = () => {
@@ -101,10 +107,14 @@ const instagramReels = [
 
 const videoSections = [
   { word: "movement", videoUrl: hoopVideo },
-  { word: "yoga", videoUrl: "https://videos.pexels.com/video-files/4057411/4057411-uhd_2560_1440_24fps.mp4" },
-  { word: "hoop", videoUrl: "https://videos.pexels.com/video-files/5319460/5319460-uhd_2560_1440_30fps.mp4" },
-  { word: "breathe", videoUrl: "https://videos.pexels.com/video-files/3196269/3196269-uhd_2560_1440_25fps.mp4" },
+  { word: "yoga", videoUrl: yogaVideo.url },
+  { word: "hoop", videoUrl: hoopPlaceholderVideo.url },
+  { word: "breathe", videoUrl: breatheVideo.url },
 ];
+
+const scrollToBooking = () => {
+  document.getElementById("book-a-session")?.scrollIntoView({ behavior: "smooth" });
+};
 
 const Index = () => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -178,10 +188,10 @@ const Index = () => {
             transition={{ duration: 0.8, delay: 0.5 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <Button variant="flow" size="lg" className="group" onClick={() => document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' })}>
+            <Button variant="flow" size="lg" className="group" onClick={scrollToBooking}>
               Book a Workshop <ArrowRight className="ml-2 transition-transform group-hover:translate-x-1" />
             </Button>
-            <Button variant="outline" size="lg" className="group border-white/20 text-white hover:bg-white/10" onClick={() => document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' })}>
+            <Button variant="outline" size="lg" className="group border-white/20 text-white hover:bg-white/10" onClick={scrollToBooking}>
               <Calendar className="mr-2" /> Schedule 1-on-1
             </Button>
           </motion.div>
@@ -341,10 +351,10 @@ const Index = () => {
                 Join me in Berlin, Delhi, or online. Your movement journey starts with a single spin.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button variant="flow" size="lg" className="group" onClick={() => document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' })}>
+                <Button variant="flow" size="lg" className="group" onClick={scrollToBooking}>
                   Book a Workshop <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
-                <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10" onClick={() => document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' })}>
+                <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10" onClick={scrollToBooking}>
                   <Calendar className="mr-2" /> Schedule 1-on-1
                 </Button>
               </div>
@@ -368,7 +378,7 @@ const Index = () => {
           <RevealSection>
             <div className="max-w-3xl mx-auto rounded-2xl overflow-hidden border border-border bg-background shadow-glow">
               <iframe
-                src="https://calendly.com/vanshikabawa9/30min"
+                src={CALENDLY_URL}
                 width="100%"
                 height="660"
                 frameBorder="0"
@@ -417,7 +427,7 @@ const Index = () => {
                       <div className="flex items-center justify-center gap-2"><Users className="w-4 h-4" />{w.capacity}</div>
                     </div>
                     <div className="text-3xl font-bold text-foreground mb-4">{w.price}</div>
-                    <Button variant="flow" size="sm" className="w-full">Book Now</Button>
+                    <Button variant="flow" size="sm" className="w-full" onClick={scrollToBooking}>Book Now</Button>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -436,7 +446,7 @@ const Index = () => {
                 <p className="text-muted-foreground text-sm mb-4">Personalized coaching tailored to your goals</p>
                 <p className="text-sm text-muted-foreground mb-4">In-person (Berlin/Delhi) or Online</p>
                 <div className="text-3xl font-bold text-foreground mb-4">€60–80</div>
-                <Button variant="flow" size="sm" className="w-full">Schedule Session</Button>
+                <Button variant="flow" size="sm" className="w-full" onClick={scrollToBooking}>Schedule Session</Button>
               </CardContent>
             </Card>
           </motion.div>
@@ -551,7 +561,7 @@ const Index = () => {
               className="space-y-4"
             >
               {[
-                { icon: Mail, title: "Email", text: "hello@findyourflow.com" },
+                { icon: Mail, title: "Email", text: "hello@findyourflow.com", link: "mailto:hello@findyourflow.com" },
                 { icon: MapPin, title: "Berlin", text: "In-person workshops & sessions" },
                 { icon: MapPin, title: "Delhi", text: "In-person workshops & sessions" },
                 { icon: Globe, title: "Online", text: "Available worldwide" },
@@ -559,8 +569,8 @@ const Index = () => {
               ].map(({ icon: Icon, title, text, link }) => (
                 <div
                   key={title}
-                  className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary/20 transition-colors duration-500 cursor-default"
-                  onClick={link ? () => window.open(link, "_blank") : undefined}
+                  className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary/20 transition-colors duration-500"
+                  onClick={link ? () => window.open(link, link.startsWith("mailto") ? "_self" : "_blank") : undefined}
                   style={link ? { cursor: "pointer" } : {}}
                 >
                   <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
@@ -577,21 +587,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══════ FOOTER ═══════ */}
-      <footer className="py-12 border-t border-border">
-        <div className="container mx-auto px-6 text-center">
-          <p className="text-sm text-muted-foreground mb-4">Hula hoop flow dance · Berlin & Delhi · Since 2016</p>
-          <div className="flex justify-center gap-6 mb-6">
-            <a href="https://www.instagram.com/vanshikabawa" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-              <Instagram className="w-5 h-5" />
-            </a>
-            <a href="mailto:hello@findyourflow.com" className="text-muted-foreground hover:text-primary transition-colors">
-              <Mail className="w-5 h-5" />
-            </a>
-          </div>
-          <p className="text-xs text-muted-foreground/50">© {new Date().getFullYear()} Find Your Flow. All rights reserved.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };
