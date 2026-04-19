@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Heart, Users, Sparkles, Calendar, Star, Quote, Mail, MapPin, Instagram, Send, Clock, Globe } from "lucide-react";
 import FlowLogo from "@/components/FlowLogo";
 import vanshikaPortrait from "@/assets/vanshika-portrait.png";
-import hoopVideo from "@/assets/fyf-hoop-video.mov";
-import yogaVideo from "@/assets/yoga-placeholder.mp4.asset.json";
-import breatheVideo from "@/assets/breathe-placeholder.mp4.asset.json";
-import hoopPlaceholderVideo from "@/assets/hoop-placeholder.mp4.asset.json";
+import movementVideo from "@/assets/movement-hero.mp4.asset.json";
+import yogaVideo from "@/assets/yoga-hero.mp4.asset.json";
+import hoopVideo from "@/assets/hoop-hero.mp4.asset.json";
+import breatheVideo from "@/assets/breathe-hero.mp4.asset.json";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -106,9 +106,9 @@ const instagramReels = [
 ];
 
 const videoSections = [
-  { word: "movement", videoUrl: hoopVideo },
+  { word: "movement", videoUrl: movementVideo.url },
   { word: "yoga", videoUrl: yogaVideo.url },
-  { word: "hoop", videoUrl: hoopPlaceholderVideo.url },
+  { word: "hoop", videoUrl: hoopVideo.url },
   { word: "breathe", videoUrl: breatheVideo.url },
 ];
 
@@ -329,11 +329,11 @@ const Index = () => {
             <Button
               variant="outline"
               size="lg"
-              onClick={() => window.open("https://www.instagram.com/vanshikabawa/", "_blank")}
+              onClick={() => window.open("https://www.instagram.com/findingyourflow.de/", "_blank")}
               className="group"
             >
               <Instagram className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
-              Follow @vanshikabawa
+              Follow @findingyourflow.de
             </Button>
           </motion.div>
         </div>
@@ -561,11 +561,12 @@ const Index = () => {
               className="space-y-4"
             >
               {[
-                { icon: Mail, title: "Email", text: "hello@findyourflow.com", link: "mailto:hello@findyourflow.com" },
+                { icon: Mail, title: "Email", text: "Vanshika.bawa@findingyourflow.de", link: "mailto:Vanshika.bawa@findingyourflow.de" },
                 { icon: MapPin, title: "Berlin", text: "In-person workshops & sessions" },
                 { icon: MapPin, title: "Delhi", text: "In-person workshops & sessions" },
                 { icon: Globe, title: "Online", text: "Available worldwide" },
-                { icon: Instagram, title: "@vanshikabawa", text: "Daily flow inspiration", link: "https://www.instagram.com/vanshikabawa/" },
+                { icon: Instagram, title: "@findingyourflow.de", text: "Daily flow inspiration", link: "https://www.instagram.com/findingyourflow.de/" },
+                { icon: Instagram, title: "@vanshikabawa", text: "Personal account", link: "https://www.instagram.com/vanshikabawa/" },
               ].map(({ icon: Icon, title, text, link }) => (
                 <div
                   key={title}

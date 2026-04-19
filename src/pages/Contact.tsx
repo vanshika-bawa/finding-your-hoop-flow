@@ -70,7 +70,7 @@ export default function Contact() {
 
               <div className="space-y-6">
                 {[
-                  { icon: Mail, title: "Email", content: <a href="mailto:hello@findyourflow.com" className="text-primary font-medium hover:underline">hello@findyourflow.com</a>, desc: "For bookings, questions, or just to say hi:" },
+                  { icon: Mail, title: "Email", content: <a href="mailto:Vanshika.bawa@findingyourflow.de" className="text-primary font-medium hover:underline">Vanshika.bawa@findingyourflow.de</a>, desc: "For bookings, questions, or just to say hi:" },
                   { icon: MapPin, title: "Locations", content: (
                     <div className="space-y-2 text-muted-foreground text-sm">
                       <p><span className="font-medium text-foreground">Berlin, Germany</span> — In-person</p>
@@ -78,7 +78,12 @@ export default function Contact() {
                       <p><span className="font-medium text-foreground">Online</span> — Worldwide</p>
                     </div>
                   ), desc: "" },
-                  { icon: Instagram, title: "Follow the Flow", content: <a href="https://www.instagram.com/vanshikabawa/" className="inline-flex items-center gap-2 text-primary font-medium hover:underline" target="_blank" rel="noopener noreferrer">@vanshikabawa</a>, desc: "Daily flow inspiration and student spotlights." },
+                  { icon: Instagram, title: "Follow the Flow", content: (
+                    <div className="flex flex-col gap-2">
+                      <a href="https://www.instagram.com/findingyourflow.de/" className="inline-flex items-center gap-2 text-primary font-medium hover:underline" target="_blank" rel="noopener noreferrer">@findingyourflow.de</a>
+                      <a href="https://www.instagram.com/vanshikabawa/" className="inline-flex items-center gap-2 text-primary font-medium hover:underline" target="_blank" rel="noopener noreferrer">@vanshikabawa</a>
+                    </div>
+                  ), desc: "Daily flow inspiration and student spotlights." },
                 ].map(({ icon: Icon, title, content, desc }) => (
                   <Card key={title} className="bg-card border-border">
                     <CardContent className="p-6">
