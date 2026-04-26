@@ -5,10 +5,6 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Heart, Users, Sparkles, Calendar, Star, Quote, Mail, MapPin, Instagram, Send, Clock, Globe } from "lucide-react";
 import FlowLogo from "@/components/FlowLogo";
 import vanshikaPortrait from "@/assets/vanshika-portrait.png";
-import movementVideo from "@/assets/movement-hero.mp4.asset.json";
-import yogaVideo from "@/assets/yoga-hero.mp4.asset.json";
-import hoopVideo from "@/assets/hoop-hero.mp4.asset.json";
-import breatheVideo from "@/assets/breathe-hero.mp4.asset.json";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { VideoSection } from "@/components/VideoSection";
 import { Footer } from "@/components/Footer";
+import hoopMovementVideo from "@/assets/fyf-hoop-video.mov";
 
 const CALENDLY_URL = "https://calendly.com/vanshikabawa9/45min";
 
@@ -106,10 +103,7 @@ const instagramReels = [
 ];
 
 const videoSections = [
-  { word: "movement", videoUrl: movementVideo.url },
-  { word: "yoga", videoUrl: yogaVideo.url },
-  { word: "hoop", videoUrl: hoopVideo.url },
-  { word: "breathe", videoUrl: breatheVideo.url },
+  { word: "move", videoUrl: hoopMovementVideo },
 ];
 
 const scrollToBooking = () => {

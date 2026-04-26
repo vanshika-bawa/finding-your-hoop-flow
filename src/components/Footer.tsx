@@ -23,7 +23,6 @@ export const Footer = () => {
             <div className="flex flex-col gap-2 text-sm">
               <Link to="/about" className="text-muted-foreground hover:text-primary transition-colors">About</Link>
               <Link to="/workshops" className="text-muted-foreground hover:text-primary transition-colors">Workshops</Link>
-              <Link to="/blog" className="text-muted-foreground hover:text-primary transition-colors">Blog</Link>
               <Link to="/testimonials" className="text-muted-foreground hover:text-primary transition-colors">Testimonials</Link>
               <Link to="/contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</Link>
             </div>
