@@ -104,6 +104,9 @@ const instagramReels = [
 
 const videoSections = [
   { word: "move", videoUrl: hoopMovementVideo },
+  { word: "hoop", videoUrl: hoopMovementVideo },
+  { word: "yoga", videoUrl: hoopMovementVideo },
+  { word: "flow", videoUrl: hoopMovementVideo },
 ];
 
 const scrollToBooking = () => {
@@ -144,19 +147,6 @@ const Index = () => {
           index={i}
         />
       ))}
-
-      {/* ═══════ "be." — MINIMAL TEXT SECTION ═══════ */}
-      <section className="relative w-full h-screen flex items-center justify-center bg-background">
-        <motion.span
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-          className="font-heading font-extralight text-[18vw] md:text-[14vw] lg:text-[12vw] leading-none tracking-[-0.04em] text-foreground select-none"
-        >
-          be.
-        </motion.span>
-      </section>
 
       {/* ═══════ FIND YOUR FLOW — TRANSITION ═══════ */}
       <section className="py-32 md:py-40 bg-hero-gradient relative overflow-hidden">
