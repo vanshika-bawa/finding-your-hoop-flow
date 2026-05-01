@@ -106,7 +106,6 @@ const instagramReels = [
 const videoSections = [
   { word: "move", videoUrl: hoopMovementVideo },
   { word: "hoop", videoUrl: hoopClassVideo },
-  { word: "flow.", videoUrl: hoopClassVideo },
 ];
 
 const scrollToBooking = () => {
