@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { VideoSection } from "@/components/VideoSection";
 import { Footer } from "@/components/Footer";
 import hoopMovementVideo from "@/assets/fyf-hoop-video.mov";
+import hoopClassVideo from "@/assets/fyf-class-video.mov";
 
 const CALENDLY_URL = "https://calendly.com/vanshikabawa9/45min";
 
@@ -104,9 +105,8 @@ const instagramReels = [
 
 const videoSections = [
   { word: "move", videoUrl: hoopMovementVideo },
-  { word: "hoop", videoUrl: hoopMovementVideo },
-  { word: "yoga", videoUrl: hoopMovementVideo },
-  { word: "flow", videoUrl: hoopMovementVideo },
+  { word: "hoop", videoUrl: hoopClassVideo },
+  { word: "flow.", videoUrl: hoopClassVideo },
 ];
 
 const scrollToBooking = () => {
