@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { VideoSection } from "@/components/VideoSection";
 import { Footer } from "@/components/Footer";
 import hoopMovementVideo from "@/assets/fyf-hoop-video.mov";
+import hoopClassVideo from "@/assets/fyf-class-video.mov";
 
 const CALENDLY_URL = "https://calendly.com/vanshikabawa9/45min";
 
@@ -104,9 +105,7 @@ const instagramReels = [
 
 const videoSections = [
   { word: "move", videoUrl: hoopMovementVideo },
-  { word: "hoop", videoUrl: hoopMovementVideo },
-  { word: "yoga", videoUrl: hoopMovementVideo },
-  { word: "flow", videoUrl: hoopMovementVideo },
+  { word: "hoop", videoUrl: hoopClassVideo },
 ];
 
 const scrollToBooking = () => {
@@ -153,7 +152,7 @@ const Index = () => {
         <div className="container relative z-10 mx-auto px-6 text-center">
           <AnimatedHeading>
             <h1 className="font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-[0.9] tracking-tight flex flex-wrap items-center justify-center gap-x-4">
-              Find Your <FlowLogo height={72} className="inline-block md:hidden" /><FlowLogo height={96} className="hidden md:inline-block lg:hidden" /><FlowLogo height={120} className="hidden lg:inline-block" />
+              Find Your <FlowLogo height={72} className="inline-block md:hidden" /><FlowLogo height={96} className="hidden md:inline-block lg:hidden" /><FlowLogo height={120} className="hidden lg:inline-block" />.
             </h1>
           </AnimatedHeading>
           <motion.p
