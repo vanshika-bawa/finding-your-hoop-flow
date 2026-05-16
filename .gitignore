@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# GitHub rejects files over 100MB
+src/assets/fyf-hoop-class-video.mov
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

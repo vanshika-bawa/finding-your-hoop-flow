@@ -10,7 +10,7 @@ export const Footer = () => {
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
-            <Link to="/" className="logo-glossy-container inline-flex mb-4 hover:scale-105 transition-transform duration-300" aria-label="Find Your Flow — Home">
+            <Link to="/" className="logo-glossy-container inline-flex mb-4 hover:scale-105 transition-transform duration-300" aria-label="findingyourflow — Home">
               <FlowLogo height={24} className="text-foreground" />
             </Link>
             <p className="text-sm text-muted-foreground">
@@ -48,7 +48,7 @@ export const Footer = () => {
         </div>
 
         <div className="border-t border-border pt-6 text-center">
-          <p className="text-xs text-muted-foreground/50">© {new Date().getFullYear()} Find Your Flow. All rights reserved.</p>
+          <p className="text-xs text-muted-foreground/50">© {new Date().getFullYear()} findingyourflow. All rights reserved.</p>
         </div>
       </div>
     </footer>

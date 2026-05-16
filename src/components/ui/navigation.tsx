@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { Menu, X } from "lucide-react";
@@ -16,6 +16,19 @@ const navItems = [
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const scrollToBooking = () => {
+    if (location.pathname !== "/") {
+      navigate("/");
+      // Wait for route transition before querying section ID.
+      setTimeout(() => {
+        document.getElementById("book-a-session")?.scrollIntoView({ behavior: "smooth" });
+      }, 50);
+      return;
+    }
+    document.getElementById("book-a-session")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
@@ -42,13 +55,7 @@ export const Navigation = () => {
                 {item.name}
               </Link>
             ))}
-            <Button variant="flow" size="sm" onClick={() => {
-              if (window.location.pathname === '/') {
-                document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' });
-              } else {
-                window.location.href = '/#book-a-session';
-              }
-            }}>Book Session</Button>
+            <Button variant="flow" size="sm" onClick={scrollToBooking}>Book Session</Button>
           </div>
 
           <button
@@ -78,11 +85,7 @@ export const Navigation = () => {
               ))}
               <Button variant="flow" size="sm" className="self-start" onClick={() => {
                 setIsMenuOpen(false);
-                if (window.location.pathname === '/') {
-                  document.getElementById('book-a-session')?.scrollIntoView({ behavior: 'smooth' });
-                } else {
-                  window.location.href = '/#book-a-session';
-                }
+                scrollToBooking();
               }}>Book Session</Button>
             </div>
           </div>

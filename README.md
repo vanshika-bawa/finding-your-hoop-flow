@@ -1,4 +1,4 @@
-# Welcome to Find Your Flow website project
+# Welcome to findingyourflow website project
 
 ## Project info
 
@@ -52,7 +52,20 @@ This project is built with:
 
 ## How can I deploy this project?
 
-Simply open [Lovable](https://lovable.dev/projects/b57a8bb6-c57c-4e16-9210-ba48567fb44d) and click on Share -> Publish.
+### GitHub Pages (recommended)
+
+This repo is configured to deploy automatically to GitHub Pages via GitHub Actions.
+
+1. Push your changes to `main`.
+2. In GitHub, go to **Settings -> Pages**.
+3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+4. Wait for the **Deploy to GitHub Pages** workflow to finish.
+
+The app uses hash-based routing so direct links and refreshes work on GitHub Pages.
+
+### Lovable
+
+You can also deploy from [Lovable](https://lovable.dev/projects/b57a8bb6-c57c-4e16-9210-ba48567fb44d) via Share -> Publish.
 
 ## Can I connect a custom domain to my Lovable project?
 

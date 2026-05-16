@@ -105,7 +105,9 @@ const instagramReels = [
 
 const videoSections = [
   { word: "move", videoUrl: hoopMovementVideo },
-  { word: "hoop", videoUrl: hoopClassVideo },
+  { word: "yoga" },
+  { word: "hoop", videoUrl: hoopClassVideo, videoObjectPosition: "center 30%" },
+  { word: "flow." },
 ];
 
 const scrollToBooking = () => {
@@ -143,16 +145,17 @@ const Index = () => {
           key={section.word}
           word={section.word}
           videoUrl={section.videoUrl}
+          videoObjectPosition={section.videoObjectPosition}
           index={i}
         />
       ))}
 
-      {/* ═══════ FIND YOUR FLOW — TRANSITION ═══════ */}
+      {/* ═══════ findingyourflow — TRANSITION ═══════ */}
       <section className="py-32 md:py-40 bg-hero-gradient relative overflow-hidden">
         <div className="container relative z-10 mx-auto px-6 text-center">
           <AnimatedHeading>
             <h1 className="font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-[0.9] tracking-tight flex flex-wrap items-center justify-center gap-x-4">
-              Find Your <FlowLogo height={72} className="inline-block md:hidden" /><FlowLogo height={96} className="hidden md:inline-block lg:hidden" /><FlowLogo height={120} className="hidden lg:inline-block" />.
+              <FlowLogo height={72} className="inline-block text-white md:hidden" /><FlowLogo height={96} className="hidden text-white md:inline-block lg:hidden" /><FlowLogo height={120} className="hidden text-white lg:inline-block" />
             </h1>
           </AnimatedHeading>
           <motion.p
@@ -328,7 +331,7 @@ const Index = () => {
           <AnimatedHeading>
             <div className="max-w-2xl mx-auto">
               <h2 className="font-heading font-black text-4xl md:text-5xl text-white mb-6 tracking-tight">
-                Ready to Find Your Flow?
+                Ready for findingyourflow?
               </h2>
               <p className="text-lg text-white/60 mb-8">
                 Join me in Berlin, Delhi, or online. Your movement journey starts with a single spin.
@@ -365,7 +368,7 @@ const Index = () => {
                 width="100%"
                 height="660"
                 frameBorder="0"
-                title="Book a session with Find Your Flow"
+                title="Book a session with findingyourflow"
                 className="w-full min-h-[580px] md:min-h-[660px]"
               />
             </div>

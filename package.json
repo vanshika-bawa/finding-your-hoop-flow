@@ -4,8 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "cp index.source.html index.html && vite",
+    "prebuild": "cp index.source.html index.html",
     "build": "vite build",
+    "postbuild": "cp -r dist/* . && touch .nojekyll",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview"

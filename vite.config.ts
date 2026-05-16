@@ -5,6 +5,12 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  // GitHub Pages serves project sites under /<repo>/.
+  // Use repository name automatically in Actions; default to root for local dev.
+  base:
+    process.env.GITHUB_ACTIONS === "true" && process.env.GITHUB_REPOSITORY
+      ? `/${process.env.GITHUB_REPOSITORY.split("/")[1]}/`
+      : "/",
   assetsInclude: ["**/*.mov"],
   server: {
     host: "::",

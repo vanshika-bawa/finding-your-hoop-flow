@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import FlowLogo from "@/components/FlowLogo";
 import { ArrowRight, Calendar } from "lucide-react";
 
 export const HeroSection = () => {
@@ -18,7 +19,7 @@ export const HeroSection = () => {
           className="font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl 
                      text-white mb-6 leading-[0.9] tracking-tight"
         >
-          Find Your <span className="text-primary">Flow</span>
+          <FlowLogo height={80} className="text-white [&_span]:text-primary" />
         </h1>
 
         <p className="mb-8 max-w-xl mx-auto text-lg md:text-xl leading-relaxed text-white/70 font-sans">
