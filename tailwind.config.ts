@@ -18,10 +18,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Space Grotesk", "Inter", "sans-serif"],
+        sans: ["Inter Variable", "system-ui", "sans-serif"],
+        display: ["Outfit Variable", "Inter Variable", "sans-serif"],
         mono: ["JetBrains Mono", "Fira Code", "monospace"],
-        heading: ["Outfit", "Inter", "sans-serif"],
+        heading: ["Outfit Variable", "Inter Variable", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",

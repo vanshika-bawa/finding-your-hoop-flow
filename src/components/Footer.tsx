@@ -2,6 +2,7 @@ import { Instagram, Mail } from "lucide-react";
 import FlowLogo from "@/components/FlowLogo";
 import { Link } from "react-router-dom";
 import { bookingPath } from "@/lib/booking";
+import { legalReady } from "@/lib/legal";
 
 export const Footer = () => {
   return (
@@ -44,6 +45,12 @@ export const Footer = () => {
         </div>
 
         <div className="border-t border-border pt-6 text-center">
+          {legalReady && (
+            <div className="flex justify-center gap-6 mb-3 text-sm">
+              <Link to="/impressum" className="text-muted-foreground hover:text-primary transition-colors">Impressum</Link>
+              <Link to="/privacy" className="text-muted-foreground hover:text-primary transition-colors">Datenschutz / Privacy</Link>
+            </div>
+          )}
           <p className="text-xs text-muted-foreground/50">© {new Date().getFullYear()} findingyourflow. All rights reserved.</p>
         </div>
       </div>
