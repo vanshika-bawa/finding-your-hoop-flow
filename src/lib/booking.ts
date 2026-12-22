@@ -15,7 +15,10 @@ export const PARTNER_APPS: { name: string; url?: string }[] = [
   { name: "Wellhub" },
 ];
 
-export const GROUP_CLASSES = ["Flow Foundations", "Tricks & Transitions", "Kids Flow"];
+export const GROUP_CLASSES = ["Hula Hoop - Beginners", "Hula Hoop - Advanced", "Yoga - Beginners"];
+
+/** Kids sessions aren't in the class list, so they are arranged by email. */
+export const KIDS_REQUEST_URL = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent("Kids Flow")}`;
 
 /** Link to the booking page, optionally with a class already selected. */
 export const bookingPath = (className?: string) =>

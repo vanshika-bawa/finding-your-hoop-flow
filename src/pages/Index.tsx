@@ -13,7 +13,7 @@ import { toast } from "sonner";
 import { VideoSection } from "@/components/VideoSection";
 import { Footer } from "@/components/Footer";
 import { BookingOptions } from "@/components/BookingOptions";
-import { bookingPath } from "@/lib/booking";
+import { KIDS_REQUEST_URL, bookingPath } from "@/lib/booking";
 import { Link } from "react-router-dom";
 import hoopMovementVideo from "@/assets/fyf-hoop-video.mov";
 import hoopClassVideo from "@/assets/fyf-class-video.mov";
@@ -382,8 +382,8 @@ const Index = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {[
-              { title: "Flow Foundations", desc: "Perfect for absolute beginners.", duration: "90 min", price: "€35", capacity: "6-8 people" },
-              { title: "Tricks & Transitions", desc: "Take your flow to the next level.", duration: "2 hours", price: "€45", capacity: "4-6 people" },
+              { title: "Flow Foundations", bookingClass: "Hula Hoop - Beginners", desc: "Perfect for absolute beginners.", duration: "90 min", price: "€35", capacity: "6-8 people" },
+              { title: "Tricks & Transitions", bookingClass: "Hula Hoop - Advanced", desc: "Take your flow to the next level.", duration: "2 hours", price: "€45", capacity: "4-6 people" },
               { title: "Kids Flow", desc: "Playful movement for ages 6-14.", duration: "60 min", price: "€25", capacity: "8-10 kids" },
             ].map((w, i) => (
               <motion.div
@@ -403,7 +403,11 @@ const Index = () => {
                     </div>
                     <div className="text-3xl font-bold text-foreground mb-4">{w.price}</div>
                     <Button variant="flow" size="sm" className="w-full" asChild>
-                      <Link to={bookingPath(w.title)}>Book Now</Link>
+                      {w.bookingClass ? (
+                        <Link to={bookingPath(w.bookingClass)}>Book Now</Link>
+                      ) : (
+                        <a href={KIDS_REQUEST_URL}>Ask by Email</a>
+                      )}
                     </Button>
                   </CardContent>
                 </Card>

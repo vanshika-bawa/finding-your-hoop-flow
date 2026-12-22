@@ -4,17 +4,17 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Users, Clock, MapPin, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Footer } from "@/components/Footer";
-import { CALENDLY_URL, bookingPath } from "@/lib/booking";
+import { CALENDLY_URL, KIDS_REQUEST_URL, bookingPath } from "@/lib/booking";
 
 const workshops = [
   {
-    title: "Flow Foundations",
+    title: "Flow Foundations", bookingClass: "Hula Hoop - Beginners",
     description: "Perfect for absolute beginners. Learn basic moves, find your rhythm, and build confidence with the hoop.",
     duration: "90 minutes", capacity: "6-8 people", price: "€35", location: "Berlin & Delhi",
     highlights: ["Basic on-body moves", "Rhythm and timing", "Body awareness", "Confidence building"]
   },
   {
-    title: "Tricks & Transitions",
+    title: "Tricks & Transitions", bookingClass: "Hula Hoop - Advanced",
     description: "Take your flow to the next level with smooth transitions and impressive tricks.",
     duration: "2 hours", capacity: "4-6 people", price: "€45", location: "Berlin & Delhi",
     highlights: ["Advanced moves", "Flow combinations", "Transition techniques", "Creative expression"]
@@ -82,9 +82,13 @@ export default function Workshops() {
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-2xl text-foreground">{workshop.price}</span>
                       <Button variant="flow" size="sm" className="group" asChild>
-                        <Link to={bookingPath(workshop.title)}>
-                          Book Now <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
-                        </Link>
+                        {workshop.bookingClass ? (
+                          <Link to={bookingPath(workshop.bookingClass)}>
+                            Book Now <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
+                          </Link>
+                        ) : (
+                          <a href={KIDS_REQUEST_URL}>Ask by Email</a>
+                        )}
                       </Button>
                     </div>
                   </CardContent>
