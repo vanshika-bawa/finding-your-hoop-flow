@@ -65,13 +65,13 @@ export const KIDS_REQUEST_URL = studioMailto("Kids Flow");
 const CLASS_WEEKDAY = 6;
 const DATES_SHOWN = 8;
 
-/** The next class dates after today, e.g. "Saturday, 9 January 2027". */
+/** The next class dates after today, e.g. "Sat, 9 Jan 2027". */
 export const upcomingClassDates = (today = new Date()): string[] => {
   const daysUntilNext = (CLASS_WEEKDAY - today.getDay() + 7) % 7 || 7;
   return Array.from({ length: DATES_SHOWN }, (_, week) =>
     new Date(today.getFullYear(), today.getMonth(), today.getDate() + daysUntilNext + week * 7).toLocaleDateString(
       "en-GB",
-      { weekday: "long", day: "numeric", month: "long", year: "numeric" },
+      { weekday: "short", day: "numeric", month: "short", year: "numeric" },
     ),
   );
 };
