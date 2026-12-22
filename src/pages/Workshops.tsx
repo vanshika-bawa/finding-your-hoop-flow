@@ -2,9 +2,9 @@ import { Navigation } from "@/components/ui/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, Clock, MapPin, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Footer } from "@/components/Footer";
-
-const CALENDLY_URL = "https://calendly.com/vanshikabawa9/45min";
+import { CALENDLY_URL, CLASS_BOOKING_URL } from "@/lib/booking";
 
 const workshops = [
   {
@@ -81,8 +81,10 @@ export default function Workshops() {
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-2xl text-foreground">{workshop.price}</span>
-                      <Button variant="flow" size="sm" className="group" onClick={() => window.open(CALENDLY_URL, "_blank")}>
-                        Book Now <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
+                      <Button variant="flow" size="sm" className="group" asChild>
+                        <a href={CLASS_BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                          Book Now <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
+                        </a>
                       </Button>
                     </div>
                   </CardContent>
@@ -107,7 +109,9 @@ export default function Workshops() {
                   ))}
                 </div>
                 <span className="font-bold text-3xl text-foreground block mb-6">{privateSession.price}</span>
-                <Button variant="flow" size="lg" className="w-full" onClick={() => window.open(CALENDLY_URL, "_blank")}>Schedule Session</Button>
+                <Button variant="flow" size="lg" className="w-full" asChild>
+                  <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Schedule Session</a>
+                </Button>
               </CardContent>
             </Card>
           </div>
@@ -118,8 +122,10 @@ export default function Workshops() {
             <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-6">Ready to book?</h2>
             <p className="text-lg text-muted-foreground mb-8">Have questions about which workshop is right for you? Let's chat!</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="flow" size="lg" onClick={() => window.open(CALENDLY_URL, "_blank")}>Book a Session</Button>
-              <a href="/contact"><Button variant="outline" size="lg">Contact Me</Button></a>
+              <Button variant="flow" size="lg" asChild>
+                <a href={CLASS_BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a Class</a>
+              </Button>
+              <Button variant="outline" size="lg" asChild><Link to="/contact">Contact Me</Link></Button>
             </div>
           </div>
         </section>

@@ -12,10 +12,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { VideoSection } from "@/components/VideoSection";
 import { Footer } from "@/components/Footer";
+import { BookingOptions } from "@/components/BookingOptions";
+import { CALENDLY_URL, isMagiclineConnected } from "@/lib/booking";
 import hoopMovementVideo from "@/assets/fyf-hoop-video.mov";
 import hoopClassVideo from "@/assets/fyf-class-video.mov";
-
-const CALENDLY_URL = "https://calendly.com/vanshikabawa9/45min";
 
 /* ── Scroll-reveal hook (for lower sections) ── */
 const useScrollReveal = () => {
@@ -175,7 +175,7 @@ const Index = () => {
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
             <Button variant="flow" size="lg" className="group" onClick={scrollToBooking}>
-              Book a Workshop <ArrowRight className="ml-2 transition-transform group-hover:translate-x-1" />
+              Book a Class <ArrowRight className="ml-2 transition-transform group-hover:translate-x-1" />
             </Button>
             <Button variant="outline" size="lg" className="group border-white/20 text-white hover:bg-white/10" onClick={scrollToBooking}>
               <Calendar className="mr-2" /> Schedule 1-on-1
@@ -338,7 +338,7 @@ const Index = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button variant="flow" size="lg" className="group" onClick={scrollToBooking}>
-                  Book a Workshop <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                  Book a Class <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
                 <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10" onClick={scrollToBooking}>
                   <Calendar className="mr-2" /> Schedule 1-on-1
@@ -349,7 +349,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══════ BOOK A SESSION (Calendly) ═══════ */}
+      {/* ═══════ BOOK A SESSION (Magicline classes, Calendly 1-on-1s) ═══════ */}
       <section id="book-a-session" className="py-20 md:py-28 bg-card">
         <div className="container mx-auto px-6">
           <AnimatedHeading className="text-center mb-12">
@@ -357,24 +357,32 @@ const Index = () => {
               Book a <span className="text-primary">Session</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Pick a time that works for you — workshops, private sessions, or a free intro call.
+              {isMagiclineConnected
+                ? "Join a group class or get personal coaching. Reserve your spot online in a few taps."
+                : "Pick a time that works for you — workshops, private sessions, or a free intro call."}
             </p>
           </AnimatedHeading>
 
           <RevealSection>
-            <div className="max-w-3xl mx-auto rounded-2xl overflow-hidden border border-border bg-background shadow-glow">
-              <iframe
-                src={CALENDLY_URL}
-                width="100%"
-                height="660"
-                frameBorder="0"
-                title="Book a session with findingyourflow"
-                className="w-full min-h-[580px] md:min-h-[660px]"
-              />
-            </div>
-            <p className="text-center text-xs text-muted-foreground/50 mt-4">
-              Powered by Calendly · You'll receive a confirmation email after booking
-            </p>
+            {isMagiclineConnected ? (
+              <BookingOptions />
+            ) : (
+              <>
+                <div className="max-w-3xl mx-auto rounded-2xl overflow-hidden border border-border bg-background shadow-glow">
+                  <iframe
+                    src={CALENDLY_URL}
+                    width="100%"
+                    height="660"
+                    frameBorder="0"
+                    title="Book a session with findingyourflow"
+                    className="w-full min-h-[580px] md:min-h-[660px]"
+                  />
+                </div>
+                <p className="text-center text-xs text-muted-foreground/50 mt-4">
+                  Powered by Calendly · You'll receive a confirmation email after booking
+                </p>
+              </>
+            )}
           </RevealSection>
         </div>
       </section>
