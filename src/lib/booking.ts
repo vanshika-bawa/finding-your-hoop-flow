@@ -15,17 +15,17 @@ export const PARTNER_APPS: { name: string; url?: string }[] = [
   { name: "Wellhub" },
 ];
 
-export interface GroupClass {
+export interface ClassInfo {
   name: string;
   description: string;
   highlights: string;
-  /** Leave out duration, capacity or price to hide it on the class card. */
-  duration?: string;
-  capacity?: string;
-  price?: string;
+  duration: string;
+  capacity: string;
+  price: string;
 }
 
-export const GROUP_CLASSES: GroupClass[] = [
+/** Booked with the email request form. */
+export const GROUP_CLASSES: ClassInfo[] = [
   {
     name: "Hula Hoop - Beginners",
     description: "Learn the basic moves, find your rhythm and build confidence with the hoop.",
@@ -42,12 +42,17 @@ export const GROUP_CLASSES: GroupClass[] = [
     capacity: "4-6 people",
     price: "€45",
   },
-  {
-    name: "Yoga - Beginners",
-    description: "A gentle start to yoga. No experience needed.",
-    highlights: "Basic poses, breath, body awareness",
-  },
 ];
+
+/** Private class, booked in Calendly. */
+export const YOGA_CLASS: ClassInfo = {
+  name: "Yoga - Beginners",
+  description: "A gentle start to yoga in a private class. No experience needed.",
+  highlights: "Basic poses, breath, body awareness",
+  duration: "60 min",
+  capacity: "Private",
+  price: "€45",
+};
 
 /** Link to the booking page, optionally with a class already selected. */
 export const bookingPath = (className?: string) =>

@@ -19,7 +19,7 @@ const App = () => (
         <Route path="/about" element={<About />} />
         {/* Old page addresses that may still be linked or bookmarked */}
         <Route path="/workshops" element={<Navigate to="/" state={{ scrollTo: "classes" }} replace />} />
-        <Route path="/testimonials" element={<Navigate to="/about" state={{ scrollTo: "stories" }} replace />} />
+        <Route path="/testimonials" element={<Navigate to="/about" replace />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/book" element={<Book />} />
         <Route path="*" element={<NotFound />} />

@@ -39,9 +39,9 @@ export const BookingOptions = () => (
     <Card className="bg-background border-border">
       <CardContent className="p-6 md:p-8 flex flex-col items-center text-center h-full justify-center">
         <Calendar className="w-8 h-8 text-primary mb-4" />
-        <h3 className="font-heading font-bold text-xl text-foreground mb-2">Private 1-on-1</h3>
+        <h3 className="font-heading font-bold text-xl text-foreground mb-2">Private yoga or hula hoop</h3>
         <p className="text-muted-foreground text-sm mb-6">
-          Personal coaching or a free intro call, in Berlin, Delhi or online.
+          Yoga for beginners (60 min, €45) or 1-on-1 hula hoop coaching (60-90 min, €60-80).
         </p>
         <Button variant="outline" size="lg" className="w-full" asChild>
           <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Schedule a private session</a>

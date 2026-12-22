@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Heart, Users, Globe, Sparkles } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { InstagramReels } from "@/components/InstagramReels";
-import { StudentStories } from "@/components/StudentStories";
 import { bookingPath } from "@/lib/booking";
 import { Link } from "react-router-dom";
 import vanshikaPortrait from "@/assets/vanshika-portrait.jpg";
@@ -72,13 +71,6 @@ export default function About() {
           <div className="container mx-auto px-6">
             <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-10 text-center">Watch the Flow</h2>
             <InstagramReels />
-          </div>
-        </section>
-
-        <section id="stories" className="py-16 scroll-mt-16">
-          <div className="container mx-auto px-6">
-            <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-10 text-center">Student Stories</h2>
-            <StudentStories />
           </div>
         </section>
 
