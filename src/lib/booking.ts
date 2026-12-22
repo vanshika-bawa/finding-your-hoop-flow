@@ -61,6 +61,21 @@ export const studioMailto = (subject: string, lines: string[] = []) => {
 
 export const KIDS_REQUEST_URL = studioMailto("Kids Flow");
 
+/** Group classes run on Saturdays until the dates can come from Magicline. */
+const CLASS_WEEKDAY = 6;
+const DATES_SHOWN = 8;
+
+/** The next class dates after today, e.g. "Saturday, 9 January 2027". */
+export const upcomingClassDates = (today = new Date()): string[] => {
+  const daysUntilNext = (CLASS_WEEKDAY - today.getDay() + 7) % 7 || 7;
+  return Array.from({ length: DATES_SHOWN }, (_, week) =>
+    new Date(today.getFullYear(), today.getMonth(), today.getDate() + daysUntilNext + week * 7).toLocaleDateString(
+      "en-GB",
+      { weekday: "long", day: "numeric", month: "long", year: "numeric" },
+    ),
+  );
+};
+
 export interface ClassRequest {
   name: string;
   className: string;
@@ -75,7 +90,7 @@ export const classRequestMailto = ({ name, className, date, people }: ClassReque
     "I'd like to join a class.",
     "",
     `Class: ${className}`,
-    `Preferred date: ${date || "Any, please send me the next dates"}`,
+    `Preferred date: ${date || "Any Saturday"}`,
     `Number of people: ${people}`,
     "",
     `Best, ${name}`,
