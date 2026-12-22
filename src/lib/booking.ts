@@ -1,27 +1,46 @@
 /**
- * Booking links used by every "Book" button on the site.
+ * Booking settings used across the site.
  *
- * Group classes are booked in Magicline, private 1-on-1 sessions in Calendly.
- *
- * To connect Magicline, paste the "Studio Page Url" from
- * More > MySports > Administration > Studio profile between the quotes, e.g.
- * "https://www.mysports.com/studio/Z3lt...". While it is empty, all buttons
- * keep using Calendly.
+ * Magicline is the only class schedule: Urban Sports Club and Wellhub members
+ * book in their apps, and everyone else sends a request that is added to
+ * Magicline by hand. Private 1-on-1 sessions are booked in Calendly.
  */
-export const MAGICLINE_STUDIO_URL: string = "";
+export const BOOKING_EMAIL = "Vanshika.bawa@findingyourflow.de";
 
 export const CALENDLY_URL = "https://calendly.com/vanshikabawa9/45min";
 
-export const isMagiclineConnected = MAGICLINE_STUDIO_URL !== "";
+/** Partner apps. Add the public studio page as `url` to turn a name into a link. */
+export const PARTNER_APPS: { name: string; url?: string }[] = [
+  { name: "Urban Sports Club" },
+  { name: "Wellhub" },
+];
 
-export const CLASS_BOOKING_URL = isMagiclineConnected ? MAGICLINE_STUDIO_URL : CALENDLY_URL;
+export const GROUP_CLASSES = ["Flow Foundations", "Tricks & Transitions", "Kids Flow"];
 
-/**
- * The live schedule widget is identified by the part of the studio page URL
- * after /studio/. Studios with their own branded app have a different URL and
- * no widget, so this is null for them and only the booking link is shown.
- */
-export const getStudioString = (studioUrl: string): string | null =>
-  studioUrl.match(/^https:\/\/www\.mysports\.com\/studio\/([\w%=+-]+)/)?.[1] ?? null;
+/** Link to the booking page, optionally with a class already selected. */
+export const bookingPath = (className?: string) =>
+  className ? `/book?class=${encodeURIComponent(className)}` : "/book";
 
-export const MAGICLINE_STUDIO_STRING = getStudioString(MAGICLINE_STUDIO_URL);
+export interface ClassRequest {
+  name: string;
+  className: string;
+  date: string;
+  people: string;
+}
+
+/** An email to the studio with the request filled in. */
+export const classRequestMailto = ({ name, className, date, people }: ClassRequest) => {
+  const subject = `Class request: ${className}`;
+  const body = [
+    "Hi Vanshika,",
+    "",
+    "I'd like to join a class.",
+    "",
+    `Class: ${className}`,
+    `Preferred date: ${date || "Any, please send me the next dates"}`,
+    `Number of people: ${people}`,
+    "",
+    `Best, ${name}`,
+  ].join("\r\n");
+  return `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+};

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Star, Quote } from "lucide-react";
 import { Footer } from "@/components/Footer";
-import { CLASS_BOOKING_URL } from "@/lib/booking";
+import { bookingPath } from "@/lib/booking";
 import { Link } from "react-router-dom";
 
 
@@ -81,7 +81,7 @@ export default function Testimonials() {
             <p className="text-lg text-muted-foreground mb-8">Your transformation starts with a single spin.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="flow" size="lg" asChild>
-                <a href={CLASS_BOOKING_URL} target="_blank" rel="noopener noreferrer">Book Your First Class</a>
+                <Link to={bookingPath()}>Book Your First Class</Link>
               </Button>
               <Link to="/workshops"><Button variant="outline" size="lg">View Workshops</Button></Link>
             </div>

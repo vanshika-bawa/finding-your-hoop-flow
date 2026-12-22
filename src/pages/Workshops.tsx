@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Users, Clock, MapPin, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Footer } from "@/components/Footer";
-import { CALENDLY_URL, CLASS_BOOKING_URL } from "@/lib/booking";
+import { CALENDLY_URL, bookingPath } from "@/lib/booking";
 
 const workshops = [
   {
@@ -20,7 +20,7 @@ const workshops = [
     highlights: ["Advanced moves", "Flow combinations", "Transition techniques", "Creative expression"]
   },
   {
-    title: "Kids Flow Sessions",
+    title: "Kids Flow",
     description: "Playful movement sessions designed specifically for children aged 6-14.",
     duration: "60 minutes", capacity: "8-10 kids", price: "€25", location: "Berlin, Delhi & Schools",
     highlights: ["Age-appropriate moves", "Fun games", "Coordination skills", "Creative play"]
@@ -82,9 +82,9 @@ export default function Workshops() {
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-2xl text-foreground">{workshop.price}</span>
                       <Button variant="flow" size="sm" className="group" asChild>
-                        <a href={CLASS_BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                        <Link to={bookingPath(workshop.title)}>
                           Book Now <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
-                        </a>
+                        </Link>
                       </Button>
                     </div>
                   </CardContent>
@@ -123,7 +123,7 @@ export default function Workshops() {
             <p className="text-lg text-muted-foreground mb-8">Have questions about which workshop is right for you? Let's chat!</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="flow" size="lg" asChild>
-                <a href={CLASS_BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a Class</a>
+                <Link to={bookingPath()}>Book a Class</Link>
               </Button>
               <Button variant="outline" size="lg" asChild><Link to="/contact">Contact Me</Link></Button>
             </div>

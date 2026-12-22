@@ -13,7 +13,8 @@ import { toast } from "sonner";
 import { VideoSection } from "@/components/VideoSection";
 import { Footer } from "@/components/Footer";
 import { BookingOptions } from "@/components/BookingOptions";
-import { CALENDLY_URL, isMagiclineConnected } from "@/lib/booking";
+import { bookingPath } from "@/lib/booking";
+import { Link } from "react-router-dom";
 import hoopMovementVideo from "@/assets/fyf-hoop-video.mov";
 import hoopClassVideo from "@/assets/fyf-class-video.mov";
 
@@ -349,7 +350,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══════ BOOK A SESSION (Magicline classes, Calendly 1-on-1s) ═══════ */}
+      {/* ═══════ BOOK A SESSION ═══════ */}
       <section id="book-a-session" className="py-20 md:py-28 bg-card">
         <div className="container mx-auto px-6">
           <AnimatedHeading className="text-center mb-12">
@@ -357,32 +358,12 @@ const Index = () => {
               Book a <span className="text-primary">Session</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {isMagiclineConnected
-                ? "Join a group class or get personal coaching. Reserve your spot online in a few taps."
-                : "Pick a time that works for you — workshops, private sessions, or a free intro call."}
+              Join a group class or get personal coaching.
             </p>
           </AnimatedHeading>
 
           <RevealSection>
-            {isMagiclineConnected ? (
-              <BookingOptions />
-            ) : (
-              <>
-                <div className="max-w-3xl mx-auto rounded-2xl overflow-hidden border border-border bg-background shadow-glow">
-                  <iframe
-                    src={CALENDLY_URL}
-                    width="100%"
-                    height="660"
-                    frameBorder="0"
-                    title="Book a session with findingyourflow"
-                    className="w-full min-h-[580px] md:min-h-[660px]"
-                  />
-                </div>
-                <p className="text-center text-xs text-muted-foreground/50 mt-4">
-                  Powered by Calendly · You'll receive a confirmation email after booking
-                </p>
-              </>
-            )}
+            <BookingOptions />
           </RevealSection>
         </div>
       </section>
@@ -421,7 +402,9 @@ const Index = () => {
                       <div className="flex items-center justify-center gap-2"><Users className="w-4 h-4" />{w.capacity}</div>
                     </div>
                     <div className="text-3xl font-bold text-foreground mb-4">{w.price}</div>
-                    <Button variant="flow" size="sm" className="w-full" onClick={scrollToBooking}>Book Now</Button>
+                    <Button variant="flow" size="sm" className="w-full" asChild>
+                      <Link to={bookingPath(w.title)}>Book Now</Link>
+                    </Button>
                   </CardContent>
                 </Card>
               </motion.div>
