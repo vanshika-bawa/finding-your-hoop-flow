@@ -2,25 +2,25 @@ import { Navigation } from "@/components/ui/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, Clock, MapPin, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Footer } from "@/components/Footer";
-
-const CALENDLY_URL = "https://calendly.com/vanshikabawa9/45min";
+import { CALENDLY_URL, KIDS_REQUEST_URL, bookingPath } from "@/lib/booking";
 
 const workshops = [
   {
-    title: "Flow Foundations",
+    title: "Flow Foundations", bookingClass: "Hula Hoop - Beginners",
     description: "Perfect for absolute beginners. Learn basic moves, find your rhythm, and build confidence with the hoop.",
     duration: "90 minutes", capacity: "6-8 people", price: "€35", location: "Berlin & Delhi",
     highlights: ["Basic on-body moves", "Rhythm and timing", "Body awareness", "Confidence building"]
   },
   {
-    title: "Tricks & Transitions",
+    title: "Tricks & Transitions", bookingClass: "Hula Hoop - Advanced",
     description: "Take your flow to the next level with smooth transitions and impressive tricks.",
     duration: "2 hours", capacity: "4-6 people", price: "€45", location: "Berlin & Delhi",
     highlights: ["Advanced moves", "Flow combinations", "Transition techniques", "Creative expression"]
   },
   {
-    title: "Kids Flow Sessions",
+    title: "Kids Flow",
     description: "Playful movement sessions designed specifically for children aged 6-14.",
     duration: "60 minutes", capacity: "8-10 kids", price: "€25", location: "Berlin, Delhi & Schools",
     highlights: ["Age-appropriate moves", "Fun games", "Coordination skills", "Creative play"]
@@ -81,8 +81,14 @@ export default function Workshops() {
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-2xl text-foreground">{workshop.price}</span>
-                      <Button variant="flow" size="sm" className="group" onClick={() => window.open(CALENDLY_URL, "_blank")}>
-                        Book Now <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
+                      <Button variant="flow" size="sm" className="group" asChild>
+                        {workshop.bookingClass ? (
+                          <Link to={bookingPath(workshop.bookingClass)}>
+                            Book Now <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
+                          </Link>
+                        ) : (
+                          <a href={KIDS_REQUEST_URL}>Ask by Email</a>
+                        )}
                       </Button>
                     </div>
                   </CardContent>
@@ -107,7 +113,9 @@ export default function Workshops() {
                   ))}
                 </div>
                 <span className="font-bold text-3xl text-foreground block mb-6">{privateSession.price}</span>
-                <Button variant="flow" size="lg" className="w-full" onClick={() => window.open(CALENDLY_URL, "_blank")}>Schedule Session</Button>
+                <Button variant="flow" size="lg" className="w-full" asChild>
+                  <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Schedule Session</a>
+                </Button>
               </CardContent>
             </Card>
           </div>
@@ -118,8 +126,10 @@ export default function Workshops() {
             <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-6">Ready to book?</h2>
             <p className="text-lg text-muted-foreground mb-8">Have questions about which workshop is right for you? Let's chat!</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="flow" size="lg" onClick={() => window.open(CALENDLY_URL, "_blank")}>Book a Session</Button>
-              <a href="/contact"><Button variant="outline" size="lg">Contact Me</Button></a>
+              <Button variant="flow" size="lg" asChild>
+                <Link to={bookingPath()}>Book a Class</Link>
+              </Button>
+              <Button variant="outline" size="lg" asChild><Link to="/contact">Contact Me</Link></Button>
             </div>
           </div>
         </section>

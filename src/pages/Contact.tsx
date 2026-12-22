@@ -109,7 +109,7 @@ export default function Contact() {
                 {[
                   { q: "Do I need experience?", a: "Absolutely not! I specialize in working with complete beginners." },
                   { q: "What should I bring?", a: "Just comfortable clothes and a water bottle. I provide all the hoops." },
-                  { q: "How do I book a session?", a: "Send me a message through this form or book directly via Calendly on the homepage." },
+                  { q: "How do I book a session?", a: "Send me a message through this form or use any Book button on this site to pick a time online." },
                   { q: "Are online sessions effective?", a: "Yes! Many students have had amazing breakthroughs in online sessions." },
                 ].map(({ q, a }) => (
                   <div key={q}>

@@ -1,8 +1,7 @@
 import { Instagram, Mail } from "lucide-react";
 import FlowLogo from "@/components/FlowLogo";
 import { Link } from "react-router-dom";
-
-const CALENDLY_URL = "https://calendly.com/vanshikabawa9/45min";
+import { bookingPath } from "@/lib/booking";
 
 export const Footer = () => {
   return (
@@ -40,9 +39,7 @@ export const Footer = () => {
               <a href="mailto:Vanshika.bawa@findingyourflow.de" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
                 <Mail className="w-4 h-4" /> Vanshika.bawa@findingyourflow.de
               </a>
-              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-                Book a Session
-              </a>
+              <Link to={bookingPath()} className="text-muted-foreground hover:text-primary transition-colors">Book a Class</Link>
             </div>
           </div>
         </div>

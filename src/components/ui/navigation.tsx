@@ -55,7 +55,7 @@ export const Navigation = () => {
                 {item.name}
               </Link>
             ))}
-            <Button variant="flow" size="sm" onClick={scrollToBooking}>Book Session</Button>
+            <Button variant="flow" size="sm" onClick={scrollToBooking}>Book a Class</Button>
           </div>
 
           <button
@@ -86,7 +86,7 @@ export const Navigation = () => {
               <Button variant="flow" size="sm" className="self-start" onClick={() => {
                 setIsMenuOpen(false);
                 scrollToBooking();
-              }}>Book Session</Button>
+              }}>Book a Class</Button>
             </div>
           </div>
         )}

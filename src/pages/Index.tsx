@@ -12,10 +12,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { VideoSection } from "@/components/VideoSection";
 import { Footer } from "@/components/Footer";
+import { BookingOptions } from "@/components/BookingOptions";
+import { KIDS_REQUEST_URL, bookingPath } from "@/lib/booking";
+import { Link } from "react-router-dom";
 import hoopMovementVideo from "@/assets/fyf-hoop-video.mov";
 import hoopClassVideo from "@/assets/fyf-class-video.mov";
-
-const CALENDLY_URL = "https://calendly.com/vanshikabawa9/45min";
 
 /* ── Scroll-reveal hook (for lower sections) ── */
 const useScrollReveal = () => {
@@ -175,7 +176,7 @@ const Index = () => {
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
             <Button variant="flow" size="lg" className="group" onClick={scrollToBooking}>
-              Book a Workshop <ArrowRight className="ml-2 transition-transform group-hover:translate-x-1" />
+              Book a Class <ArrowRight className="ml-2 transition-transform group-hover:translate-x-1" />
             </Button>
             <Button variant="outline" size="lg" className="group border-white/20 text-white hover:bg-white/10" onClick={scrollToBooking}>
               <Calendar className="mr-2" /> Schedule 1-on-1
@@ -338,7 +339,7 @@ const Index = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button variant="flow" size="lg" className="group" onClick={scrollToBooking}>
-                  Book a Workshop <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                  Book a Class <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
                 <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10" onClick={scrollToBooking}>
                   <Calendar className="mr-2" /> Schedule 1-on-1
@@ -349,7 +350,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══════ BOOK A SESSION (Calendly) ═══════ */}
+      {/* ═══════ BOOK A SESSION ═══════ */}
       <section id="book-a-session" className="py-20 md:py-28 bg-card">
         <div className="container mx-auto px-6">
           <AnimatedHeading className="text-center mb-12">
@@ -357,24 +358,12 @@ const Index = () => {
               Book a <span className="text-primary">Session</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Pick a time that works for you — workshops, private sessions, or a free intro call.
+              Join a group class or get personal coaching.
             </p>
           </AnimatedHeading>
 
           <RevealSection>
-            <div className="max-w-3xl mx-auto rounded-2xl overflow-hidden border border-border bg-background shadow-glow">
-              <iframe
-                src={CALENDLY_URL}
-                width="100%"
-                height="660"
-                frameBorder="0"
-                title="Book a session with findingyourflow"
-                className="w-full min-h-[580px] md:min-h-[660px]"
-              />
-            </div>
-            <p className="text-center text-xs text-muted-foreground/50 mt-4">
-              Powered by Calendly · You'll receive a confirmation email after booking
-            </p>
+            <BookingOptions />
           </RevealSection>
         </div>
       </section>
@@ -393,8 +382,8 @@ const Index = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {[
-              { title: "Flow Foundations", desc: "Perfect for absolute beginners.", duration: "90 min", price: "€35", capacity: "6-8 people" },
-              { title: "Tricks & Transitions", desc: "Take your flow to the next level.", duration: "2 hours", price: "€45", capacity: "4-6 people" },
+              { title: "Flow Foundations", bookingClass: "Hula Hoop - Beginners", desc: "Perfect for absolute beginners.", duration: "90 min", price: "€35", capacity: "6-8 people" },
+              { title: "Tricks & Transitions", bookingClass: "Hula Hoop - Advanced", desc: "Take your flow to the next level.", duration: "2 hours", price: "€45", capacity: "4-6 people" },
               { title: "Kids Flow", desc: "Playful movement for ages 6-14.", duration: "60 min", price: "€25", capacity: "8-10 kids" },
             ].map((w, i) => (
               <motion.div
@@ -413,7 +402,13 @@ const Index = () => {
                       <div className="flex items-center justify-center gap-2"><Users className="w-4 h-4" />{w.capacity}</div>
                     </div>
                     <div className="text-3xl font-bold text-foreground mb-4">{w.price}</div>
-                    <Button variant="flow" size="sm" className="w-full" onClick={scrollToBooking}>Book Now</Button>
+                    <Button variant="flow" size="sm" className="w-full" asChild>
+                      {w.bookingClass ? (
+                        <Link to={bookingPath(w.bookingClass)}>Book Now</Link>
+                      ) : (
+                        <a href={KIDS_REQUEST_URL}>Ask by Email</a>
+                      )}
+                    </Button>
                   </CardContent>
                 </Card>
               </motion.div>

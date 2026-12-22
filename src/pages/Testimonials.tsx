@@ -3,9 +3,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Star, Quote } from "lucide-react";
 import { Footer } from "@/components/Footer";
+import { bookingPath } from "@/lib/booking";
 import { Link } from "react-router-dom";
 
-const CALENDLY_URL = "https://calendly.com/vanshikabawa9/45min";
 
 const testimonials = [
   { name: "Sarah M.", location: "Berlin", session: "Flow Foundations Workshop", text: "I was so nervous to try hooping, but the supportive environment made all the difference. Now I flow freely and feel so much more confident in my body!", rating: 5 },
@@ -80,7 +80,9 @@ export default function Testimonials() {
             <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-6">Ready to write your own flow story?</h2>
             <p className="text-lg text-muted-foreground mb-8">Your transformation starts with a single spin.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="flow" size="lg" onClick={() => window.open(CALENDLY_URL, "_blank")}>Start Your Journey</Button>
+              <Button variant="flow" size="lg" asChild>
+                <Link to={bookingPath()}>Book Your First Class</Link>
+              </Button>
               <Link to="/workshops"><Button variant="outline" size="lg">View Workshops</Button></Link>
             </div>
           </div>

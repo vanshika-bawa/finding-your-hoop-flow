@@ -7,6 +7,7 @@ import About from "./pages/About";
 import Workshops from "./pages/Workshops";
 import Testimonials from "./pages/Testimonials";
 import Contact from "./pages/Contact";
+import Book from "./pages/Book";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
@@ -20,6 +21,7 @@ const App = () => (
         <Route path="/workshops" element={<Workshops />} />
         <Route path="/testimonials" element={<Testimonials />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/book" element={<Book />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </HashRouter>
