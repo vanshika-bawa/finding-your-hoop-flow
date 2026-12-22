@@ -1,9 +1,9 @@
 /**
- * Booking settings used across the site.
+ * Classes, prices and booking settings used across the site.
  *
  * Magicline is the only class schedule: Urban Sports Club and Wellhub members
- * book in their apps, and everyone else sends a request that is added to
- * Magicline by hand. Private 1-on-1 sessions are booked in Calendly.
+ * book in their apps, and everyone else sends an email request that is added
+ * to Magicline by hand. Only private sessions are booked in Calendly.
  */
 export const BOOKING_EMAIL = "Vanshika.bawa@findingyourflow.de";
 
@@ -15,14 +15,51 @@ export const PARTNER_APPS: { name: string; url?: string }[] = [
   { name: "Wellhub" },
 ];
 
-export const GROUP_CLASSES = ["Hula Hoop - Beginners", "Hula Hoop - Advanced", "Yoga - Beginners"];
+export interface GroupClass {
+  name: string;
+  description: string;
+  highlights: string;
+  /** Leave out duration, capacity or price to hide it on the class card. */
+  duration?: string;
+  capacity?: string;
+  price?: string;
+}
 
-/** Kids sessions aren't in the class list, so they are arranged by email. */
-export const KIDS_REQUEST_URL = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent("Kids Flow")}`;
+export const GROUP_CLASSES: GroupClass[] = [
+  {
+    name: "Hula Hoop - Beginners",
+    description: "Learn the basic moves, find your rhythm and build confidence with the hoop.",
+    highlights: "On-body moves, rhythm and timing, body awareness",
+    duration: "90 min",
+    capacity: "6-8 people",
+    price: "€35",
+  },
+  {
+    name: "Hula Hoop - Advanced",
+    description: "Take your flow further with smooth transitions and new tricks.",
+    highlights: "Flow combinations, transitions, creative expression",
+    duration: "2 hours",
+    capacity: "4-6 people",
+    price: "€45",
+  },
+  {
+    name: "Yoga - Beginners",
+    description: "A gentle start to yoga. No experience needed.",
+    highlights: "Basic poses, breath, body awareness",
+  },
+];
 
 /** Link to the booking page, optionally with a class already selected. */
 export const bookingPath = (className?: string) =>
   className ? `/book?class=${encodeURIComponent(className)}` : "/book";
+
+/** A link that opens the visitor's email app with a message to the studio. */
+export const studioMailto = (subject: string, lines: string[] = []) => {
+  const body = lines.length ? `&body=${encodeURIComponent(lines.join("\r\n"))}` : "";
+  return `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(subject)}${body}`;
+};
+
+export const KIDS_REQUEST_URL = studioMailto("Kids Flow");
 
 export interface ClassRequest {
   name: string;
@@ -31,10 +68,8 @@ export interface ClassRequest {
   people: string;
 }
 
-/** An email to the studio with the request filled in. */
-export const classRequestMailto = ({ name, className, date, people }: ClassRequest) => {
-  const subject = `Class request: ${className}`;
-  const body = [
+export const classRequestMailto = ({ name, className, date, people }: ClassRequest) =>
+  studioMailto(`Class request: ${className}`, [
     "Hi Vanshika,",
     "",
     "I'd like to join a class.",
@@ -44,6 +79,4 @@ export const classRequestMailto = ({ name, className, date, people }: ClassReque
     `Number of people: ${people}`,
     "",
     `Best, ${name}`,
-  ].join("\r\n");
-  return `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-};
+  ]);

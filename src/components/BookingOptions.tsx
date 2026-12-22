@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { Calendar, Smartphone, Users } from "lucide-react";
+import { Calendar, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ClassRequestForm } from "@/components/ClassRequestForm";
@@ -10,9 +10,7 @@ export const BookingOptions = () => (
   <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
     <Card className="bg-background border-primary/40 shadow-glow md:row-span-2">
       <CardContent className="p-6 md:p-8 flex flex-col items-center text-center">
-        <Users className="w-8 h-8 text-primary mb-4" />
-        <h3 className="font-heading font-bold text-2xl text-foreground mb-2">Group classes</h3>
-        <p className="text-muted-foreground text-sm mb-6">Beginners welcome, hoops provided.</p>
+        <h2 className="font-heading font-bold text-2xl text-foreground mb-6">Group classes</h2>
         <ClassRequestForm />
       </CardContent>
     </Card>
@@ -41,12 +39,12 @@ export const BookingOptions = () => (
     <Card className="bg-background border-border">
       <CardContent className="p-6 md:p-8 flex flex-col items-center text-center h-full justify-center">
         <Calendar className="w-8 h-8 text-primary mb-4" />
-        <h3 className="font-heading font-bold text-xl text-foreground mb-2">1-on-1 sessions</h3>
+        <h3 className="font-heading font-bold text-xl text-foreground mb-2">Private 1-on-1</h3>
         <p className="text-muted-foreground text-sm mb-6">
-          Personal coaching in Berlin, Delhi or online, or a free intro call.
+          Personal coaching or a free intro call, in Berlin, Delhi or online.
         </p>
         <Button variant="outline" size="lg" className="w-full" asChild>
-          <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Schedule a 1-on-1</a>
+          <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Schedule a private session</a>
         </Button>
       </CardContent>
     </Card>

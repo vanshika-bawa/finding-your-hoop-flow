@@ -10,7 +10,7 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
             <Link to="/" className="logo-glossy-container inline-flex mb-4 hover:scale-105 transition-transform duration-300" aria-label="findingyourflow — Home">
-              <FlowLogo height={24} className="text-foreground" />
+              <FlowLogo height={24} className="text-neutral-900" />
             </Link>
             <p className="text-sm text-muted-foreground">
               Hula hoop flow dance, yoga &amp; movement.<br />Berlin &amp; Delhi · Since 2016
@@ -21,8 +21,8 @@ export const Footer = () => {
             <h4 className="font-heading font-semibold text-foreground text-sm mb-3">Explore</h4>
             <div className="flex flex-col gap-2 text-sm">
               <Link to="/about" className="text-muted-foreground hover:text-primary transition-colors">About</Link>
-              <Link to="/workshops" className="text-muted-foreground hover:text-primary transition-colors">Workshops</Link>
-              <Link to="/testimonials" className="text-muted-foreground hover:text-primary transition-colors">Testimonials</Link>
+              <Link to="/" state={{ scrollTo: "classes" }} className="text-muted-foreground hover:text-primary transition-colors">Classes</Link>
+              <Link to={bookingPath()} className="text-muted-foreground hover:text-primary transition-colors">Book a Class</Link>
               <Link to="/contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</Link>
             </div>
           </div>
@@ -39,7 +39,6 @@ export const Footer = () => {
               <a href="mailto:Vanshika.bawa@findingyourflow.de" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
                 <Mail className="w-4 h-4" /> Vanshika.bawa@findingyourflow.de
               </a>
-              <Link to={bookingPath()} className="text-muted-foreground hover:text-primary transition-colors">Book a Class</Link>
             </div>
           </div>
         </div>

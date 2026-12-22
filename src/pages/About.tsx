@@ -2,8 +2,11 @@ import { Navigation } from "@/components/ui/navigation";
 import { Button } from "@/components/ui/button";
 import { Heart, Users, Globe, Sparkles } from "lucide-react";
 import { Footer } from "@/components/Footer";
+import { InstagramReels } from "@/components/InstagramReels";
+import { StudentStories } from "@/components/StudentStories";
+import { bookingPath } from "@/lib/booking";
 import { Link } from "react-router-dom";
-import vanshikaPortrait from "@/assets/vanshika-portrait.png";
+import vanshikaPortrait from "@/assets/vanshika-portrait.jpg";
 
 export default function About() {
   return (
@@ -65,23 +68,29 @@ export default function About() {
           </div>
         </section>
 
-        <section className="py-20 bg-hero-gradient">
+        <section className="py-16 bg-card">
+          <div className="container mx-auto px-6">
+            <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-10 text-center">Watch the Flow</h2>
+            <InstagramReels />
+          </div>
+        </section>
+
+        <section id="stories" className="py-16 scroll-mt-16">
+          <div className="container mx-auto px-6">
+            <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-10 text-center">Student Stories</h2>
+            <StudentStories />
+          </div>
+        </section>
+
+        <section className="py-16 bg-hero-gradient">
           <div className="container mx-auto px-6 text-center">
             <div className="max-w-2xl mx-auto">
               <h2 className="font-heading font-bold text-3xl md:text-4xl text-white mb-6">
                 Ready to start your flow journey?
               </h2>
-              <p className="text-lg text-white/60 mb-8">
-                Join me in Berlin, Delhi, or online for a transformative movement experience.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/workshops">
-                  <Button variant="flow" size="lg">Book a Workshop</Button>
-                </Link>
-                <Link to="/contact">
-                  <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10">Get in Touch</Button>
-                </Link>
-              </div>
+              <Button size="lg" className="bg-white text-black hover:bg-white/90 font-bold" asChild>
+                <Link to={bookingPath()}>Book a Class</Link>
+              </Button>
             </div>
           </div>
         </section>

@@ -6,16 +6,17 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, MapPin, Instagram, Send, MessageCircle } from "lucide-react";
-import { toast } from "sonner";
+import { EmailNote } from "@/components/EmailNote";
 import { Footer } from "@/components/Footer";
+import { bookingPath, studioMailto } from "@/lib/booking";
+import { Link } from "react-router-dom";
 
 export default function Contact() {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", message: "" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Message sent! I'll get back to you soon.");
-    setFormData({ name: "", email: "", message: "" });
+    window.location.href = studioMailto(`Message from ${formData.name}`, [formData.message, "", `Best, ${formData.name}`]);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -54,23 +55,20 @@ export default function Contact() {
                       <Input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="Enter your name" required className="mt-2" />
                     </div>
                     <div>
-                      <Label htmlFor="email" className="text-foreground">Email Address</Label>
-                      <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="your.email@example.com" required className="mt-2" />
-                    </div>
-                    <div>
                       <Label htmlFor="message" className="text-foreground">Message</Label>
                       <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="Tell me about your interest in hula hooping..." rows={6} required className="mt-2 resize-none" />
                     </div>
                     <Button type="submit" variant="flow" size="lg" className="w-full group">
                       Send Message <Send className="ml-2 group-hover:translate-x-1 transition-transform" />
                     </Button>
+                    <EmailNote />
                   </form>
                 </CardContent>
               </Card>
 
               <div className="space-y-6">
                 {[
-                  { icon: Mail, title: "Email", content: <a href="mailto:Vanshika.bawa@findingyourflow.de" className="text-primary font-medium hover:underline">Vanshika.bawa@findingyourflow.de</a>, desc: "For bookings, questions, or just to say hi:" },
+                  { icon: Mail, title: "Email", content: <a href="mailto:Vanshika.bawa@findingyourflow.de" className="text-primary font-medium hover:underline">Vanshika.bawa@findingyourflow.de</a>, desc: "For questions, or just to say hi:" },
                   { icon: MapPin, title: "Locations", content: (
                     <div className="space-y-2 text-muted-foreground text-sm">
                       <p><span className="font-medium text-foreground">Berlin, Germany</span> — In-person</p>
@@ -109,7 +107,7 @@ export default function Contact() {
                 {[
                   { q: "Do I need experience?", a: "Absolutely not! I specialize in working with complete beginners." },
                   { q: "What should I bring?", a: "Just comfortable clothes and a water bottle. I provide all the hoops." },
-                  { q: "How do I book a session?", a: "Send me a message through this form or use any Book button on this site to pick a time online." },
+                  { q: "How do I book a session?", a: <>Pick a class on the <Link to={bookingPath()} className="text-primary hover:underline">booking page</Link> and send the request. Private sessions are booked in Calendly.</> },
                   { q: "Are online sessions effective?", a: "Yes! Many students have had amazing breakthroughs in online sessions." },
                 ].map(({ q, a }) => (
                   <div key={q}>
