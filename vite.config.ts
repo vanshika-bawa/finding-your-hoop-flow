@@ -4,9 +4,9 @@ import path from "path";
 
 // https://vitejs.dev/config/
 export default defineConfig(() => ({
-  // Served from the custom domain findingyourflow.de (see public/CNAME),
-  // so assets live at the site root.
-  base: "/",
+  // Relative asset paths, so the build works both at findingyourflow.de
+  // and at vanshika-bawa.github.io/finding-your-hoop-flow/ (HashRouter).
+  base: "./",
   assetsInclude: ["**/*.mov"],
   server: {
     host: "::",
