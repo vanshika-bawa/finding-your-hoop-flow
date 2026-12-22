@@ -1,22 +1,18 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  // GitHub Pages serves project sites under /<repo>/.
-  // Use repository name automatically in Actions; default to root for local dev.
-  base:
-    process.env.GITHUB_ACTIONS === "true" && process.env.GITHUB_REPOSITORY
-      ? `/${process.env.GITHUB_REPOSITORY.split("/")[1]}/`
-      : "/",
+export default defineConfig(() => ({
+  // Served from the custom domain findingyourflow.de (see public/CNAME),
+  // so assets live at the site root.
+  base: "/",
   assetsInclude: ["**/*.mov"],
   server: {
     host: "::",
     port: 8080,
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [react()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
