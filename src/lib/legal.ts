@@ -1,8 +1,8 @@
 /**
  * Business details for the legal notice (Impressum) and privacy policy.
  *
- * The two pages and their footer links appear only once `name`, `street`,
- * `city` and `vatStatus` are filled in. Never add the personal tax number
+ * The two pages and their footer links appear only once `name`, `street` and
+ * `city` are filled in, and the VAT note once `vatStatus` is. Never add the personal tax number
  * (Steuernummer) or tax ID here: they don't belong on a public page.
  */
 export interface LegalDetails {
@@ -28,7 +28,7 @@ export const LEGAL: LegalDetails = {
   city: "",
 };
 
-export const legalReady = Boolean(LEGAL.name && LEGAL.street && LEGAL.city && LEGAL.vatStatus);
+export const legalReady = Boolean(LEGAL.name && LEGAL.street && LEGAL.city);
 
 /** Shown with the prices. Small businesses must not write "incl. VAT". */
 export const PRICE_NOTE = {
