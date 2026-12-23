@@ -9,6 +9,7 @@ import { GiftVoucher } from "@/components/GiftVoucher";
 import { GIFT_VOUCHER, bookingPath } from "@/lib/booking";
 import heroPoster from "@/assets/hero-hoop.jpg";
 import heroVideo from "@/assets/hero-hoop.mp4";
+import heroVideoPhone from "@/assets/hero-hoop-phone.mp4";
 import vanshikaPortrait from "@/assets/vanshika-portrait.jpg";
 
 const heroWords = ["move.", "yoga.", "hoop.", "flow."];
@@ -18,7 +19,7 @@ const Index = () => (
     <Navigation />
 
     <main>
-      <section className="relative min-h-[100svh] flex items-end md:items-center overflow-hidden">
+      <section className="relative bg-black pt-[72px] md:pt-0 md:min-h-[100svh] md:flex md:items-center overflow-hidden">
         <video
           autoPlay
           muted
@@ -26,13 +27,15 @@ const Index = () => (
           playsInline
           poster={heroPoster}
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-[45%_center] md:object-center"
+          className="block w-full aspect-video object-cover md:absolute md:inset-0 md:h-full md:aspect-auto"
         >
+          {/* Phones show the whole wide picture above the text, so a smaller file is sharp enough. */}
+          <source src={heroVideoPhone} type="video/mp4" media="(max-width: 767px)" />
           <source src={heroVideo} type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/40" />
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/40" />
 
-        <div className="container relative z-10 mx-auto px-6 pt-28 pb-16">
+        <div className="container relative z-10 mx-auto px-6 pt-6 pb-12 md:pt-28 md:pb-16">
           <Link
             to="/"
             state={{ scrollTo: "voucher" }}
