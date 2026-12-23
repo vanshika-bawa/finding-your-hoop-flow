@@ -49,10 +49,13 @@ export const YOGA_CLASS: ClassInfo = {
   name: "Yoga - Beginners",
   description: "A gentle start to yoga in a private class. No experience needed.",
   highlights: "Basic poses, breath, body awareness",
-  duration: "60 min",
+  duration: "45 min",
   capacity: "Private",
-  price: "€45",
+  price: "€35",
 };
+
+/** Private hula hoop coaching. Its length, like the yoga class, must match the Calendly event. */
+export const PRIVATE_COACHING = { duration: "45 min", price: "€45" };
 
 /** Link to the booking page, optionally with a class already selected. */
 export const bookingPath = (className?: string) =>
@@ -69,12 +72,16 @@ export const KIDS_REQUEST_URL = studioMailto("Kids Flow");
 /** Group classes run on Saturdays until the dates can come from Magicline. */
 const CLASS_WEEKDAY = 6;
 const DATES_SHOWN = 8;
+/** No group classes before this day (months count from 0, so 0 is January). */
+const FIRST_CLASS_DAY = new Date(2027, 0, 16);
 
-/** The next class dates after today, e.g. "Sat, 9 Jan 2027". */
+/** The next class dates after today, from the first class day on, e.g. "Sat, 16 Jan 2027". */
 export const upcomingClassDates = (today = new Date()): string[] => {
-  const daysUntilNext = (CLASS_WEEKDAY - today.getDay() + 7) % 7 || 7;
+  const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+  const from = tomorrow > FIRST_CLASS_DAY ? tomorrow : FIRST_CLASS_DAY;
+  const daysUntilNext = (CLASS_WEEKDAY - from.getDay() + 7) % 7;
   return Array.from({ length: DATES_SHOWN }, (_, week) =>
-    new Date(today.getFullYear(), today.getMonth(), today.getDate() + daysUntilNext + week * 7).toLocaleDateString(
+    new Date(from.getFullYear(), from.getMonth(), from.getDate() + daysUntilNext + week * 7).toLocaleDateString(
       "en-GB",
       { weekday: "short", day: "numeric", month: "short", year: "numeric" },
     ),
@@ -100,3 +107,21 @@ export const classRequestMailto = ({ name, className, date, people }: ClassReque
     "",
     `Best, ${name}`,
   ]);
+
+/** Gift voucher sold by email and Instagram. */
+export const GIFT_VOUCHER = {
+  price: "€89",
+  validUntil: "31 December 2029",
+  /** Last moment to order in time for Christmas Eve: 24 December 2026, 15:00 in Berlin. */
+  christmasDeadline: new Date("2026-12-24T15:00:00+01:00"),
+};
+
+export const VOUCHER_REQUEST_URL = studioMailto("Gift voucher", [
+  "Hi Vanshika,",
+  "",
+  `I'd like to order a gift voucher: 4 hula hoop classes for ${GIFT_VOUCHER.price}.`,
+  "",
+  "Voucher for (name): ",
+  "Voucher from (name): ",
+  "Send the PDF to (email): ",
+]);

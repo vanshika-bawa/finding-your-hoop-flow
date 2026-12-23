@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Clock, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { CALENDLY_URL, GROUP_CLASSES, KIDS_REQUEST_URL, YOGA_CLASS, bookingPath, type ClassInfo } from "@/lib/booking";
+import { CALENDLY_URL, GROUP_CLASSES, KIDS_REQUEST_URL, PRIVATE_COACHING, YOGA_CLASS, bookingPath, type ClassInfo } from "@/lib/booking";
 import { LEGAL, PRICE_NOTE } from "@/lib/legal";
 
 const ClassCard = ({ info, children }: { info: ClassInfo; children: React.ReactNode }) => (
@@ -46,10 +46,10 @@ export const ClassCards = () => (
         <div className="flex-1">
           <h3 className="font-heading font-bold text-xl text-foreground mb-2">Private hula hoop coaching</h3>
           <p className="text-muted-foreground text-sm">
-            1-on-1 around your own goals, 60-90 min. In person in Berlin and Delhi, or online.
+            1-on-1 around your own goals, {PRIVATE_COACHING.duration}. In person in Berlin and Delhi, or online.
           </p>
         </div>
-        <span className="font-bold text-xl text-foreground">€60-80</span>
+        <span className="font-bold text-xl text-foreground">{PRIVATE_COACHING.price}</span>
         <Button variant="outline" asChild>
           <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Schedule a private session</a>
         </Button>
