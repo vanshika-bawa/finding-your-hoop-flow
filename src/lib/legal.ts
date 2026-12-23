@@ -16,7 +16,7 @@ export interface LegalDetails {
   phone?: string;
   /** USt-IdNr. (DE + 9 digits), only if one was issued. */
   vatId?: string;
-  /** Wirtschafts-Identifikationsnummer, only if one was issued. */
+  /** Wirtschafts-Identifikationsnummer with its suffix, e.g. DE123456789-00001. */
   businessId?: string;
   /** "small-business" = Kleinunternehmer (§ 19 UStG), "standard" = charges VAT. */
   vatStatus?: "small-business" | "standard";
@@ -26,6 +26,7 @@ export const LEGAL: LegalDetails = {
   name: "",
   street: "",
   city: "",
+  businessId: "DE465668745-00001",
 };
 
 export const legalReady = Boolean(LEGAL.name && LEGAL.street && LEGAL.city);
