@@ -23,9 +23,10 @@ export interface LegalDetails {
 }
 
 export const LEGAL: LegalDetails = {
-  name: "",
-  street: "",
-  city: "",
+  name: "Vanshika Bawa",
+  street: "Nogatstr. 21",
+  city: "12051 Berlin",
+  phone: "+49 178 3012658",
   businessId: "DE465668745-00001",
 };
 
