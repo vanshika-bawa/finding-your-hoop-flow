@@ -6,8 +6,11 @@ import Index from "./pages/Index";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Book from "./pages/Book";
+import Impressum from "./pages/Impressum";
+import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
 import { ScrollManager } from "./components/ScrollManager";
+import { legalReady } from "./lib/legal";
 
 const App = () => (
   <TooltipProvider>
@@ -22,6 +25,8 @@ const App = () => (
         <Route path="/testimonials" element={<Navigate to="/about" replace />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/book" element={<Book />} />
+        {legalReady && <Route path="/impressum" element={<Impressum />} />}
+        {legalReady && <Route path="/privacy" element={<Privacy />} />}
         <Route path="*" element={<NotFound />} />
       </Routes>
       <ScrollManager />

@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 declare global {
   interface Window {
@@ -12,8 +13,12 @@ const reels = [
   { url: "https://www.instagram.com/reel/C-BZfEStyTU/", title: "Finding rhythm in the spin" },
 ];
 
+/** Instagram sees the visitor's data as soon as it loads, so it waits for a click. */
 export const InstagramReels = () => {
+  const [accepted, setAccepted] = useState(false);
+
   useEffect(() => {
+    if (!accepted) return;
     if (window.instgrm) {
       window.instgrm.Embeds.process();
       return;
@@ -23,7 +28,24 @@ export const InstagramReels = () => {
     script.async = true;
     script.onload = () => window.instgrm?.Embeds.process();
     document.body.appendChild(script);
-  }, []);
+  }, [accepted]);
+
+  if (!accepted) {
+    return (
+      <div className="max-w-xl mx-auto text-center rounded-xl border border-border bg-background p-8">
+        <p className="text-muted-foreground text-sm mb-5">
+          These videos come from Instagram. If you load them, Instagram (Meta) receives data such as your IP address and
+          may set cookies.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Button variant="flow" onClick={() => setAccepted(true)}>Load videos</Button>
+          <Button variant="outline" asChild>
+            <a href="https://www.instagram.com/findingyourflow.de/" target="_blank" rel="noopener noreferrer">Watch on Instagram</a>
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">

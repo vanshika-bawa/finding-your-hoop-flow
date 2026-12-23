@@ -3,6 +3,7 @@ import { Clock, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CALENDLY_URL, GROUP_CLASSES, KIDS_REQUEST_URL, YOGA_CLASS, bookingPath, type ClassInfo } from "@/lib/booking";
+import { LEGAL, PRICE_NOTE } from "@/lib/legal";
 
 const ClassCard = ({ info, children }: { info: ClassInfo; children: React.ReactNode }) => (
   <Card className="bg-card border-border hover:border-primary/40 transition-colors duration-300">
@@ -59,5 +60,8 @@ export const ClassCards = () => (
       Kids Flow for ages 6-14 (60 min, €25) runs on request.{" "}
       <a href={KIDS_REQUEST_URL} className="text-primary font-medium hover:underline">Ask by email</a>
     </p>
+    {LEGAL.vatStatus && (
+      <p className="text-center text-xs text-muted-foreground mt-2">{PRICE_NOTE[LEGAL.vatStatus]}</p>
+    )}
   </div>
 );
