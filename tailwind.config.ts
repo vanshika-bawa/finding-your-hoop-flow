@@ -24,6 +24,7 @@ export default {
         heading: ["Outfit Variable", "Inter Variable", "sans-serif"],
       },
       colors: {
+        neon: "#CCFF00",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -71,12 +72,16 @@ export default {
           "0%, 100%": { transform: "translateY(0px)" },
           "50%": { transform: "translateY(-10px)" },
         },
+        ticker: {
+          to: { transform: "translateX(-50%)" },
+        },
         pulseNeon: {
           "0%, 100%": { opacity: "1", filter: "brightness(1)" },
           "50%": { opacity: "0.9", filter: "brightness(1.3)" },
         },
       },
       animation: {
+        ticker: "ticker 80s linear infinite",
         float: "float 4s ease-in-out infinite",
         "pulse-neon": "pulseNeon 2.5s ease-in-out infinite",
       },
