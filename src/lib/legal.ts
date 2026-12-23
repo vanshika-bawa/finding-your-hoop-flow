@@ -28,6 +28,7 @@ export const LEGAL: LegalDetails = {
   city: "12051 Berlin",
   phone: "+49 178 3012658",
   businessId: "DE465668745-00001",
+  vatStatus: "small-business",
 };
 
 export const legalReady = Boolean(LEGAL.name && LEGAL.street && LEGAL.city);
