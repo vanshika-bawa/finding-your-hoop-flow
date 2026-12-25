@@ -46,9 +46,10 @@ export const Footer = () => {
 
         <div className="border-t border-border pt-6 text-center">
           {legalReady && (
-            <div className="flex justify-center gap-6 mb-3 text-sm">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-3 text-sm">
               <Link to="/impressum" className="text-muted-foreground hover:text-primary transition-colors">Impressum</Link>
               <Link to="/privacy" className="text-muted-foreground hover:text-primary transition-colors">Datenschutz / Privacy</Link>
+              <Link to="/withdraw" className="font-semibold text-foreground underline hover:text-primary transition-colors">Vertrag widerrufen / Withdraw from contract</Link>
             </div>
           )}
           <p className="text-xs text-muted-foreground/50">© {new Date().getFullYear()} findingyourflow. All rights reserved.</p>

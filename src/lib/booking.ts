@@ -108,7 +108,7 @@ export const classRequestMailto = ({ name, className, date, people }: ClassReque
     `Best, ${name}`,
   ]);
 
-/** New Year offer, sold by email and Instagram and sent as a PDF voucher. */
+/** New Year offer, paid with PayPal on the order page and sent as a PDF voucher. */
 export const NEW_YEAR_OFFER = {
   price: "€100",
   pricePerClass: "€25",
@@ -123,5 +123,24 @@ export const OFFER_REQUEST_URL = studioMailto("New Year offer", [
   `I'd like to order the New Year offer: 4 hula hoop classes for ${NEW_YEAR_OFFER.price}.`,
   "",
   "Voucher for (my name, or who it's a gift for): ",
+  "Send the PDF to (email): ",
+]);
+
+/**
+ * PayPal payment link for the New Year offer (https://www.paypal.com/ncp/payment/...).
+ * Its amount is set in PayPal and must match `NEW_YEAR_OFFER.price`. While this is
+ * empty, the offer is ordered by email and Instagram only.
+ */
+export const PAYPAL_PAYMENT_URL: string = "";
+
+export const canPayOnline = PAYPAL_PAYMENT_URL !== "";
+
+/** Sent after paying, when the voucher needs another name or email address than the PayPal account. */
+export const VOUCHER_DETAILS_URL = studioMailto("My voucher details", [
+  "Hi Vanshika,",
+  "",
+  "I've just paid for the New Year offer.",
+  "",
+  "Name on the voucher: ",
   "Send the PDF to (email): ",
 ]);

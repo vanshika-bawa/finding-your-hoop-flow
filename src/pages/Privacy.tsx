@@ -21,7 +21,7 @@ export default function Privacy() {
 
       <LegalSection heading="Class requests and messages">
         <p>
-          The forms on this website don't store anything. They open your own email app with your text filled in, and
+          The class request and contact forms on this website don't store anything. They open your own email app with your text filled in, and
           nothing is sent until you press send. When you write to us, we use your name, your email address and what you
           tell us to answer you and to organise your class. The legal basis is Art. 6(1)(b) GDPR (steps before a contract
           and the contract itself), or our legitimate interest in answering you (Art. 6(1)(f) GDPR). Our email is hosted
@@ -30,6 +30,25 @@ export default function Privacy() {
         <p>
           If you join a class, we add you to our class list in the studio software Magicline. If you book through Urban
           Sports Club or Wellhub, their own privacy policies apply to your booking there.
+        </p>
+      </LegalSection>
+
+      <LegalSection heading="Paying with PayPal">
+        <p>
+          The button on the order page is a link to PayPal (Europe) S.à r.l. et Cie, S.C.A., Luxembourg. PayPal receives
+          data only once you open the link, and is itself responsible for the data you enter there. After your payment,
+          PayPal tells us your name, your email address, what you paid for and the amount. We use this to send your
+          voucher, organise your classes and keep our accounts (Art. 6(1)(b) and (c) GDPR). See the{" "}
+          <LegalLink href="https://www.paypal.com/de/legalhub/paypal/privacy-full">PayPal privacy statement</LegalLink>.
+        </p>
+      </LegalSection>
+
+      <LegalSection heading="Withdrawing from a contract">
+        <p>
+          The withdrawal form sends your name, your email address, your order and the time to the form service FormSubmit
+          (formsubmit.co), which emails them to us and sends you a copy. FormSubmit says it keeps submissions for 30 days,
+          and may process them outside the EU. We need this data to handle your withdrawal (Art. 6(1)(b) and (c) GDPR).
+          You can also withdraw by email or post instead.
         </p>
       </LegalSection>
 

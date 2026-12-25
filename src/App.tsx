@@ -8,8 +8,12 @@ import Contact from "./pages/Contact";
 import Book from "./pages/Book";
 import Impressum from "./pages/Impressum";
 import Privacy from "./pages/Privacy";
+import Order from "./pages/Order";
+import Thanks from "./pages/Thanks";
+import Withdraw from "./pages/Withdraw";
 import NotFound from "./pages/NotFound";
 import { ScrollManager } from "./components/ScrollManager";
+import { canPayOnline } from "./lib/booking";
 import { legalReady } from "./lib/legal";
 
 const App = () => (
@@ -27,6 +31,10 @@ const App = () => (
         <Route path="/book" element={<Book />} />
         {legalReady && <Route path="/impressum" element={<Impressum />} />}
         {legalReady && <Route path="/privacy" element={<Privacy />} />}
+        {legalReady && <Route path="/withdraw" element={<Withdraw />} />}
+        {/* Without a PayPal link, the offer on the home page explains how to order */}
+        <Route path="/order" element={canPayOnline ? <Order /> : <Navigate to="/" state={{ scrollTo: "offer" }} replace />} />
+        <Route path="/thanks" element={<Thanks />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <ScrollManager />
