@@ -1,8 +1,9 @@
-import { Mail, Sparkles } from "lucide-react";
+import { ArrowRight, Mail, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmailNote } from "@/components/EmailNote";
-import { NEW_YEAR_OFFER, OFFER_REQUEST_URL } from "@/lib/booking";
+import { NEW_YEAR_OFFER, OFFER_REQUEST_URL, canPayOnline } from "@/lib/booking";
 
 export const NewYearOffer = () => (
   <Card className="max-w-3xl mx-auto bg-background border-primary/40 shadow-glow">
@@ -19,15 +20,29 @@ export const NewYearOffer = () => (
       <p className="text-foreground font-medium max-w-xl mb-6">
         For yourself or as a gift. Classes start in 2027. You get a PDF voucher, valid until {NEW_YEAR_OFFER.validUntil}.
       </p>
-      <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto mb-4">
-        <Button variant="flow" size="lg" asChild>
-          <a href={OFFER_REQUEST_URL}><Mail className="mr-2" />Order by email</a>
-        </Button>
-        <Button variant="outline" size="lg" asChild>
-          <a href="https://www.instagram.com/findingyourflow.de/" target="_blank" rel="noopener noreferrer">Order on Instagram</a>
-        </Button>
-      </div>
-      <EmailNote>I'll reply with how to pay.</EmailNote>
+      {canPayOnline ? (
+        <>
+          <Button variant="flow" size="lg" className="w-full sm:w-auto mb-4" asChild>
+            <Link to="/order">Get 4 classes <ArrowRight className="ml-2" /></Link>
+          </Button>
+          <p className="text-xs text-muted-foreground">
+            Pay with PayPal. Prefer bank transfer or have a question?{" "}
+            <a href={OFFER_REQUEST_URL} className="text-primary hover:underline">Order by email</a>.
+          </p>
+        </>
+      ) : (
+        <>
+          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto mb-4">
+            <Button variant="flow" size="lg" asChild>
+              <a href={OFFER_REQUEST_URL}><Mail className="mr-2" />Order by email</a>
+            </Button>
+            <Button variant="outline" size="lg" asChild>
+              <a href="https://www.instagram.com/findingyourflow.de/" target="_blank" rel="noopener noreferrer">Order on Instagram</a>
+            </Button>
+          </div>
+          <EmailNote>I'll reply with how to pay.</EmailNote>
+        </>
+      )}
     </CardContent>
   </Card>
 );
