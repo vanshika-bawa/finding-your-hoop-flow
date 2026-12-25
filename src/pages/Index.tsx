@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Gift } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Navigation } from "@/components/ui/navigation";
 import { Button } from "@/components/ui/button";
 import { ClassCards } from "@/components/ClassCards";
 import { Footer } from "@/components/Footer";
-import { GiftVoucher } from "@/components/GiftVoucher";
-import { GIFT_VOUCHER, bookingPath } from "@/lib/booking";
+import { NewYearOffer } from "@/components/NewYearOffer";
+import { NEW_YEAR_OFFER, bookingPath } from "@/lib/booking";
 import heroPoster from "@/assets/hero-hoop.jpg";
 import heroVideo from "@/assets/hero-hoop.mp4";
 import heroVideoPhone from "@/assets/hero-hoop-phone.mp4";
@@ -38,10 +38,10 @@ const Index = () => (
         <div className="container relative z-10 mx-auto px-6 pt-6 pb-12 md:pt-28 md:pb-16">
           <Link
             to="/"
-            state={{ scrollTo: "voucher" }}
+            state={{ scrollTo: "offer" }}
             className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground text-sm font-semibold px-4 py-2 mb-6 hover:opacity-90 transition-opacity"
           >
-            <Gift className="w-4 h-4" /> Gift 4 classes for {GIFT_VOUCHER.price}
+            <Sparkles className="w-4 h-4" /> New Year offer: 4 classes for {NEW_YEAR_OFFER.price}
           </Link>
           <h1 className="font-heading font-extralight text-white text-6xl md:text-8xl leading-[0.95] tracking-tight mb-6">
             {heroWords.map((word, i) => (
@@ -72,9 +72,9 @@ const Index = () => (
         </div>
       </section>
 
-      <section id="voucher" className="py-16 md:py-24 bg-card scroll-mt-16">
+      <section id="offer" className="py-16 md:py-24 bg-card scroll-mt-16">
         <div className="container mx-auto px-6">
-          <GiftVoucher />
+          <NewYearOffer />
         </div>
       </section>
 

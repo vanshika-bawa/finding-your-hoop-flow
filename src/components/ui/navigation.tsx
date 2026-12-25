@@ -3,9 +3,9 @@ import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { Menu, X } from "lucide-react";
-import { GIFT_VOUCHER, bookingPath } from "@/lib/booking";
+import { bookingPath } from "@/lib/booking";
 import FlowLogo from "@/components/FlowLogo";
-import { VoucherTicker } from "@/components/VoucherTicker";
+import { OfferTicker } from "@/components/OfferTicker";
 
 const navItems: { name: string; path: string; state?: { scrollTo: string } }[] = [
   { name: "Classes", path: "/", state: { scrollTo: "classes" } },
@@ -16,14 +16,13 @@ const navItems: { name: string; path: string; state?: { scrollTo: string } }[] =
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
-  const showTicker = new Date() < GIFT_VOUCHER.christmasDeadline;
 
   return (
     <>
     {/* The header floats over the page, so this keeps the space the running line takes. */}
-    {showTicker && <div className="h-8 bg-black" />}
+    <div className="h-8 bg-black" />
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
-      {showTicker && <VoucherTicker />}
+      <OfferTicker />
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <Link to="/" className="hover:scale-105 transition-transform duration-300">

@@ -108,20 +108,20 @@ export const classRequestMailto = ({ name, className, date, people }: ClassReque
     `Best, ${name}`,
   ]);
 
-/** Gift voucher sold by email and Instagram. */
-export const GIFT_VOUCHER = {
-  price: "€89",
+/** New Year offer, sold by email and Instagram and sent as a PDF voucher. */
+export const NEW_YEAR_OFFER = {
+  price: "€100",
+  pricePerClass: "€25",
+  /** What one Hula Hoop - Beginners class costs on its own. */
+  singlePrice: GROUP_CLASSES[0].price,
   validUntil: "31 December 2029",
-  /** Last moment to order in time for Christmas Eve: 24 December 2026, 15:00 in Berlin. */
-  christmasDeadline: new Date("2026-12-24T15:00:00+01:00"),
 };
 
-export const VOUCHER_REQUEST_URL = studioMailto("Gift voucher", [
+export const OFFER_REQUEST_URL = studioMailto("New Year offer", [
   "Hi Vanshika,",
   "",
-  `I'd like to order a gift voucher: 4 hula hoop classes for ${GIFT_VOUCHER.price}.`,
+  `I'd like to order the New Year offer: 4 hula hoop classes for ${NEW_YEAR_OFFER.price}.`,
   "",
-  "Voucher for (name): ",
-  "Voucher from (name): ",
+  "Voucher for (my name, or who it's a gift for): ",
   "Send the PDF to (email): ",
 ]);
